@@ -9,6 +9,7 @@ pnpm install                          # install (Node >=24, pnpm >=11 — .nvmrc
 pnpm test                             # run all tests (engine + web) once, from root
 pnpm coverage                         # same, instrumented — engine has a 90% line gate (AD-7/NFR2)
 pnpm typecheck                        # tsc --noEmit in every workspace package
+                                       # vitest does NOT type-check: after editing tests, run this too
 pnpm lint / pnpm lint:fix             # eslint (incl. engine purity AST rules) + prettier --check
 pnpm knip                             # dead-code gate: unused files/exports/deps (false positives live in knip.jsonc, with reasons)
 pnpm exec vitest run <path>           # run a single test file, e.g. packages/engine/test/rng.test.ts

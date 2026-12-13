@@ -116,7 +116,15 @@ function cardRow(cls: UnitClass, element: Element | undefined, row: Row, count: 
   // `moveDisplayName` needs an element only for the BLAST's flavor word; no
   // shipped class carries blast, and a preview card passes 'fire' as the
   // harmless stand-in (a future blast class would flavor its preview).
-  const label = move === 'guard-full' ? 'Guard (full)' : move === 'guard-half' ? 'Guard (half)' : moveDisplayName(move, element ?? 'fire', cls);
+  // Story 5.11 (AC4): a Guard row only raises its shield when an ally stands
+  // directly behind it; with nobody there it attacks with its BACK-row move
+  // (the E5-D12a data rule guarantees that is a real attack). The card can't
+  // know the placement, so it says both — "Guard / Attack" — in the Cleric's
+  // "Heal / Staff" shape. "Attack", not the move's name: "Guard / Sword Slash ×1"
+  // overflows `rowTextW`, and the back row right below already names the attack.
+  // The tier is dropped for the same width reason; the shield glyph still marks
+  // the row, and the Draft line keeps the tier.
+  const label = move === 'guard-full' || move === 'guard-half' ? 'Guard / Attack' : moveDisplayName(move, element ?? 'fire', cls);
   return { row, label, count, glyph: ROW_MOVE_GLYPH[move] };
 }
 

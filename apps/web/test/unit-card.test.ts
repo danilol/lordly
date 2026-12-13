@@ -80,6 +80,13 @@ describe('unitCard model (story 5.6, FR2/FR15 read at Placement)', () => {
       expect(glyphAt('phalanx', 'front')).toBe('shield'); // guard-full
       expect(glyphAt('phalanx', 'mid')).toBe('shield');
     });
+
+    it('Guard rows say they attack when nobody is behind them (story 5.11, AC4) — "Guard / Attack"', () => {
+      // With nobody directly behind, a Guard row attacks with its back-row move,
+      // so the card says both; the back row names the attack ("Pierce").
+      expect(unitCard('phalanx').rows.map((r) => r.label)).toEqual(['Guard / Attack', 'Guard / Attack', 'Pierce']);
+      expect(unitCard('knight').rows.find((r) => r.row === 'mid')?.label).toBe('Guard / Attack');
+    });
   });
 
   describe('the FR16 read — ROSTER excludes Heal/Cast from the move catalog, so the card states them itself', () => {

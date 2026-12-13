@@ -237,10 +237,10 @@ exports[`golden battles (story 1.6 — full roster era) > golden #4: the caster 
       "source": "B:1",
       "targets": [
         {
-          "damage": 18,
-          "hpAfter": 72,
+          "damage": 23,
+          "hpAfter": 71,
           "outcome": "hit",
-          "unit": "A:0",
+          "unit": "A:4",
         },
       ],
       "type": "UnitAttacked",
@@ -399,11 +399,11 @@ exports[`golden battles (story 1.6 — full roster era) > golden #4: the caster 
     {
       "engagement": 1,
       "hp": {
-        "A:0": 72,
+        "A:0": 90,
         "A:1": 54,
         "A:2": 80,
         "A:3": 108,
-        "A:4": 94,
+        "A:4": 71,
         "B:0": 35,
         "B:1": 0,
         "B:2": 84,
@@ -414,7 +414,7 @@ exports[`golden battles (story 1.6 — full roster era) > golden #4: the caster 
     },
     {
       "hpPct": {
-        "A": 80,
+        "A": 79,
         "B": 67,
       },
       "type": "BattleEnded",
@@ -588,7 +588,7 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
     {
       "source": "B:0",
       "spell": "poison",
-      "target": "A:2",
+      "target": "A:4",
       "type": "StatusApplied",
     },
     {
@@ -648,10 +648,10 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
       "source": "A:3",
       "targets": [
         {
-          "damage": 16,
-          "hpAfter": 124,
+          "damage": 20,
+          "hpAfter": 90,
           "outcome": "hit",
-          "unit": "B:2",
+          "unit": "B:3",
         },
       ],
       "type": "UnitAttacked",
@@ -675,7 +675,7 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 90,
+          "hpAfter": 70,
           "outcome": "hit",
           "unit": "B:3",
         },
@@ -714,13 +714,13 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
     {
       "source": "A:2",
       "spell": "poison",
-      "target": "B:4",
+      "target": "B:3",
       "type": "StatusApplied",
     },
     {
       "source": "B:0",
       "spell": "poison",
-      "target": "A:1",
+      "target": "A:2",
       "type": "StatusApplied",
     },
     {
@@ -776,10 +776,10 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
       "source": "A:3",
       "targets": [
         {
-          "damage": 20,
-          "hpAfter": 104,
+          "damage": 25,
+          "hpAfter": 45,
           "outcome": "hit",
-          "unit": "B:2",
+          "unit": "B:3",
         },
       ],
       "type": "UnitAttacked",
@@ -803,7 +803,7 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 65,
+          "hpAfter": 20,
           "outcome": "hit",
           "unit": "B:3",
         },
@@ -825,42 +825,42 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
     },
     {
       "damage": 15,
-      "hpAfter": 75,
-      "type": "PoisonTicked",
-      "unit": "A:1",
-    },
-    {
-      "damage": 15,
       "hpAfter": 70,
       "type": "PoisonTicked",
       "unit": "A:2",
     },
     {
       "damage": 15,
-      "hpAfter": 95,
+      "hpAfter": 76,
       "type": "PoisonTicked",
-      "unit": "B:4",
+      "unit": "A:4",
+    },
+    {
+      "damage": 15,
+      "hpAfter": 5,
+      "type": "PoisonTicked",
+      "unit": "B:3",
     },
     {
       "engagement": 1,
       "hp": {
         "A:0": 90,
-        "A:1": 75,
+        "A:1": 90,
         "A:2": 70,
         "A:3": 104,
-        "A:4": 91,
+        "A:4": 76,
         "B:0": 0,
         "B:1": 140,
-        "B:2": 104,
-        "B:3": 65,
-        "B:4": 95,
+        "B:2": 140,
+        "B:3": 5,
+        "B:4": 110,
       },
       "type": "EngagementEnded",
     },
     {
       "hpPct": {
         "A": 78,
-        "B": 69,
+        "B": 67,
       },
       "type": "BattleEnded",
       "winner": "A",
@@ -870,7 +870,7 @@ exports[`golden battles (story 1.6 — full roster era) > golden #5: the poison 
 }
 `;
 
-exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the multi-engagement wipe — knights grind mercs down over five engagements 1`] = `
+exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the multi-engagement wipe — knights grind mercs down over four engagements 1`] = `
 {
   "events": [
     {
@@ -1129,12 +1129,30 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 70,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 70,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -1197,7 +1215,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 70,
+          "hpAfter": 50,
           "outcome": "hit",
           "unit": "B:2",
         },
@@ -1223,20 +1241,12 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 70,
+          "hpAfter": 50,
           "outcome": "hit",
           "unit": "B:0",
         },
       ],
       "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
     },
     {
       "engagement": 1,
@@ -1246,9 +1256,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
         "A:2": 104,
         "A:3": 140,
         "A:4": 140,
-        "B:0": 70,
+        "B:0": 50,
         "B:1": 70,
-        "B:2": 70,
+        "B:2": 50,
         "B:3": 110,
         "B:4": 110,
       },
@@ -1341,7 +1351,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 50,
+          "hpAfter": 30,
           "outcome": "hit",
           "unit": "B:2",
         },
@@ -1367,7 +1377,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 50,
+          "hpAfter": 30,
           "outcome": "hit",
           "unit": "B:0",
         },
@@ -1375,12 +1385,30 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 10,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 10,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -1403,9 +1431,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "source": "B:0",
       "targets": [
         {
-          "damage": 12,
-          "hpAfter": 68,
-          "outcome": "hit",
+          "damage": 18,
+          "hpAfter": 62,
+          "outcome": "crit",
           "unit": "A:2",
         },
       ],
@@ -1443,243 +1471,6 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 30,
-          "outcome": "hit",
-          "unit": "B:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 30,
-          "hpAfter": 20,
-          "outcome": "crit",
-          "unit": "B:1",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 20,
-          "hpAfter": 30,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 2,
-      "hp": {
-        "A:0": 68,
-        "A:1": 92,
-        "A:2": 68,
-        "A:3": 140,
-        "A:4": 140,
-        "B:0": 30,
-        "B:1": 20,
-        "B:2": 30,
-        "B:3": 110,
-        "B:4": 110,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 2,
-        "B:1": 2,
-        "B:2": 2,
-        "B:3": 1,
-        "B:4": 1,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "kind": "slash",
-      "source": "B:0",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 56,
-          "outcome": "hit",
-          "unit": "A:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:1",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 80,
-          "outcome": "hit",
-          "unit": "A:1",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 56,
-          "outcome": "hit",
-          "unit": "A:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:3",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 44,
-          "outcome": "hit",
-          "unit": "A:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 44,
-          "outcome": "hit",
-          "unit": "A:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 20,
-          "hpAfter": 10,
-          "outcome": "hit",
-          "unit": "B:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 20,
-          "hpAfter": 0,
-          "outcome": "hit",
-          "unit": "B:1",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "UnitDied",
-      "unit": "B:1",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 20,
-          "hpAfter": 10,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 0,
-        "A:4": 0,
-        "B:0": 1,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 0,
-        "B:4": 0,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "kind": "slash",
-      "source": "B:0",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 32,
-          "outcome": "hit",
-          "unit": "A:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 32,
-          "outcome": "hit",
-          "unit": "A:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 20,
           "hpAfter": 0,
           "outcome": "hit",
           "unit": "B:2",
@@ -1694,6 +1485,19 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
     {
       "kind": "slash",
       "source": "A:1",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 30,
+          "outcome": "hit",
+          "unit": "B:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
       "targets": [
         {
           "damage": 20,
@@ -1714,38 +1518,17 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "unit": "B:0",
     },
     {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 25,
-          "hpAfter": 85,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 3,
+      "engagement": 2,
       "hp": {
-        "A:0": 32,
-        "A:1": 80,
-        "A:2": 32,
+        "A:0": 68,
+        "A:1": 92,
+        "A:2": 62,
         "A:3": 140,
         "A:4": 140,
         "B:0": 0,
-        "B:1": 0,
+        "B:1": 30,
         "B:2": 0,
-        "B:3": 85,
+        "B:3": 110,
         "B:4": 110,
       },
       "type": "EngagementEnded",
@@ -1758,7 +1541,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
         "A:3": 1,
         "A:4": 1,
         "B:0": 0,
-        "B:1": 0,
+        "B:1": 2,
         "B:2": 0,
         "B:3": 1,
         "B:4": 1,
@@ -1768,11 +1551,24 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
     },
     {
       "kind": "slash",
+      "source": "B:1",
+      "targets": [
+        {
+          "damage": 9,
+          "hpAfter": 83,
+          "outcome": "hit",
+          "unit": "A:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
       "source": "B:3",
       "targets": [
         {
           "damage": 9,
-          "hpAfter": 23,
+          "hpAfter": 53,
           "outcome": "hit",
           "unit": "A:2",
         },
@@ -1785,7 +1581,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 9,
-          "hpAfter": 23,
+          "hpAfter": 59,
           "outcome": "hit",
           "unit": "A:0",
         },
@@ -1798,9 +1594,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 85,
+          "hpAfter": 5,
           "outcome": "hit",
-          "unit": "B:4",
+          "unit": "B:1",
         },
       ],
       "type": "UnitAttacked",
@@ -1811,7 +1607,37 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 60,
+          "hpAfter": 0,
+          "outcome": "hit",
+          "unit": "B:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "type": "UnitDied",
+      "unit": "B:1",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 25,
+          "hpAfter": 85,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 25,
+          "hpAfter": 85,
           "outcome": "hit",
           "unit": "B:4",
         },
@@ -1820,7 +1646,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
     },
     {
       "kind": "slash",
-      "source": "A:2",
+      "source": "A:4",
       "targets": [
         {
           "damage": 25,
@@ -1830,14 +1656,6 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
         },
       ],
       "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
     },
     {
       "actionsRemaining": {
@@ -1861,7 +1679,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 35,
+          "hpAfter": 60,
           "outcome": "hit",
           "unit": "B:4",
         },
@@ -1874,7 +1692,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 10,
+          "hpAfter": 35,
           "outcome": "hit",
           "unit": "B:4",
         },
@@ -1895,26 +1713,18 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 4,
+      "engagement": 3,
       "hp": {
-        "A:0": 23,
-        "A:1": 80,
-        "A:2": 23,
+        "A:0": 59,
+        "A:1": 83,
+        "A:2": 53,
         "A:3": 140,
         "A:4": 140,
         "B:0": 0,
         "B:1": 0,
         "B:2": 0,
         "B:3": 35,
-        "B:4": 10,
+        "B:4": 35,
       },
       "type": "EngagementEnded",
     },
@@ -1940,7 +1750,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 9,
-          "hpAfter": 14,
+          "hpAfter": 44,
           "outcome": "hit",
           "unit": "A:2",
         },
@@ -1953,7 +1763,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "targets": [
         {
           "damage": 9,
-          "hpAfter": 14,
+          "hpAfter": 50,
           "outcome": "hit",
           "unit": "A:0",
         },
@@ -1963,6 +1773,19 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
     {
       "kind": "slash",
       "source": "A:0",
+      "targets": [
+        {
+          "damage": 25,
+          "hpAfter": 10,
+          "outcome": "hit",
+          "unit": "B:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
       "targets": [
         {
           "damage": 25,
@@ -1979,7 +1802,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
     },
     {
       "kind": "slash",
-      "source": "A:1",
+      "source": "A:2",
       "targets": [
         {
           "damage": 25,
@@ -1992,7 +1815,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
     },
     {
       "kind": "slash",
-      "source": "A:2",
+      "source": "A:3",
       "targets": [
         {
           "damage": 25,
@@ -2008,11 +1831,11 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
       "unit": "B:3",
     },
     {
-      "engagement": 5,
+      "engagement": 4,
       "hp": {
-        "A:0": 14,
-        "A:1": 80,
-        "A:2": 14,
+        "A:0": 50,
+        "A:1": 83,
+        "A:2": 44,
         "A:3": 140,
         "A:4": 140,
         "B:0": 0,
@@ -2025,7 +1848,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #6: the mul
     },
     {
       "hpPct": {
-        "A": 55,
+        "A": 65,
         "B": 0,
       },
       "type": "BattleEnded",
@@ -2198,7 +2021,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
           "damage": 1,
           "hpAfter": 139,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -2211,7 +2034,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
           "damage": 1,
           "hpAfter": 138,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -2224,7 +2047,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
           "damage": 1,
           "hpAfter": 139,
           "outcome": "hit",
-          "unit": "A:4",
+          "unit": "A:2",
         },
       ],
       "type": "UnitAttacked",
@@ -2235,9 +2058,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "targets": [
         {
           "damage": 1,
-          "hpAfter": 138,
+          "hpAfter": 139,
           "outcome": "hit",
-          "unit": "A:4",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
@@ -2250,7 +2073,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
           "damage": 1,
           "hpAfter": 137,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -2295,12 +2118,30 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -2320,231 +2161,21 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
     },
     {
       "amount": 30,
-      "hpAfter": 72,
+      "hpAfter": 48,
       "source": "B:3",
       "target": "B:0",
       "type": "UnitHealed",
     },
     {
-      "amount": 24,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 72,
       "source": "B:4",
       "target": "B:3",
       "type": "UnitHealed",
     },
     {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:2",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 1,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 137,
-        "A:4": 138,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 66,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
       "amount": 30,
-      "hpAfter": 72,
-      "source": "B:0",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:1",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "staff",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 137,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 136,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 0,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 1,
-        "B:4": 1,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:4",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
+      "hpAfter": 78,
       "source": "B:2",
       "target": "B:0",
       "type": "UnitHealed",
@@ -2555,980 +2186,8 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "targets": [
         {
           "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 2,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 136,
-        "A:4": 137,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 66,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:0",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:1",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "staff",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 136,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 135,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 0,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 1,
-        "B:4": 1,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:4",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:2",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 0,
-          "hpAfter": 90,
-          "outcome": "dodged",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 3,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 135,
-        "A:4": 136,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 90,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:0",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:1",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "staff",
-      "source": "B:3",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 135,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 134,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 134,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 0,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 1,
-        "B:4": 1,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:4",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:2",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 4,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 134,
-        "A:4": 134,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 66,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:0",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:1",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "staff",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 133,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 133,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 0,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 1,
-        "B:4": 1,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:4",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:2",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 5,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 133,
-        "A:4": 133,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 66,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:0",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:1",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "staff",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 132,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 132,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 0,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 1,
-        "B:4": 1,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:4",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:2",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 6,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 132,
-        "A:4": 132,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 66,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:0",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:1",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "staff",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 131,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 131,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 36,
           "hpAfter": 54,
-          "outcome": "crit",
+          "outcome": "hit",
           "unit": "B:0",
         },
       ],
@@ -3553,7 +2212,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "targets": [
         {
           "damage": 24,
-          "hpAfter": 66,
+          "hpAfter": 48,
           "outcome": "hit",
           "unit": "B:3",
         },
@@ -3561,162 +2220,64 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "engagement": 1,
+      "hp": {
+        "A:0": 137,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 30,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
     },
     {
       "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 0,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 1,
-        "B:4": 1,
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
       },
-      "pass": 2,
+      "pass": 1,
       "type": "PassStarted",
     },
     {
       "amount": 30,
       "hpAfter": 60,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 90,
-      "source": "B:4",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:2",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 7,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 131,
-        "A:4": 131,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 66,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
       "source": "B:0",
       "target": "B:0",
       "type": "UnitHealed",
     },
     {
-      "amount": 24,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 78,
       "source": "B:1",
       "target": "B:3",
       "type": "UnitHealed",
     },
     {
-      "amount": 18,
+      "amount": 30,
       "hpAfter": 90,
       "source": "B:3",
       "target": "B:0",
       "type": "UnitHealed",
     },
     {
-      "kind": "staff",
+      "amount": 12,
+      "hpAfter": 90,
       "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 130,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
+      "target": "B:3",
+      "type": "UnitHealed",
     },
     {
       "kind": "staff",
@@ -3724,9 +2285,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "targets": [
         {
           "damage": 1,
-          "hpAfter": 130,
+          "hpAfter": 136,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -3771,12 +2332,30 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -3796,24 +2375,136 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
     },
     {
       "amount": 30,
-      "hpAfter": 72,
+      "hpAfter": 48,
       "source": "B:3",
       "target": "B:0",
       "type": "UnitHealed",
     },
     {
-      "amount": 24,
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:2",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 54,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 30,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 2,
+      "hp": {
+        "A:0": 136,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 30,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 60,
+      "source": "B:0",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:1",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 90,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
       "hpAfter": 90,
       "source": "B:4",
       "target": "B:3",
       "type": "UnitHealed",
     },
     {
-      "amount": 18,
-      "hpAfter": 90,
+      "kind": "staff",
       "source": "B:2",
-      "target": "B:0",
-      "type": "UnitHealed",
+      "targets": [
+        {
+          "damage": 1,
+          "hpAfter": 135,
+          "outcome": "hit",
+          "unit": "A:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "kind": "slash",
@@ -3855,138 +2546,30 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 8,
-      "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 130,
-        "A:4": 130,
-        "B:0": 42,
-        "B:1": 90,
-        "B:2": 90,
-        "B:3": 66,
-        "B:4": 90,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 1,
-        "B:1": 1,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "amount": 30,
-      "hpAfter": 72,
-      "source": "B:0",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 24,
-      "hpAfter": 90,
-      "source": "B:1",
-      "target": "B:3",
-      "type": "UnitHealed",
-    },
-    {
-      "amount": 18,
-      "hpAfter": 90,
-      "source": "B:3",
-      "target": "B:0",
-      "type": "UnitHealed",
-    },
-    {
-      "kind": "staff",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 129,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "staff",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 129,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
       "kind": "slash",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 66,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 24,
-          "hpAfter": 42,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
+      "source": "A:3",
       "targets": [
         {
           "damage": 0,
-          "hpAfter": 90,
+          "hpAfter": 42,
           "outcome": "dodged",
-          "unit": "B:3",
+          "unit": "B:0",
         },
       ],
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -4012,29 +2595,18 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitHealed",
     },
     {
-      "amount": 18,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 72,
       "source": "B:4",
-      "target": "B:0",
+      "target": "B:3",
       "type": "UnitHealed",
     },
     {
-      "kind": "staff",
-      "redirectedFrom": "A:3",
+      "amount": 18,
+      "hpAfter": 90,
       "source": "B:2",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 128,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:3",
+      "target": "B:0",
+      "type": "UnitHealed",
     },
     {
       "kind": "slash",
@@ -4068,7 +2640,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "targets": [
         {
           "damage": 24,
-          "hpAfter": 66,
+          "hpAfter": 48,
           "outcome": "hit",
           "unit": "B:3",
         },
@@ -4076,21 +2648,17 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "engagement": 9,
+      "engagement": 3,
       "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 128,
-        "A:4": 129,
+        "A:0": 135,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
         "B:0": 42,
         "B:1": 90,
         "B:2": 90,
-        "B:3": 66,
+        "B:3": 48,
         "B:4": 90,
       },
       "type": "EngagementEnded",
@@ -4119,8 +2687,8 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitHealed",
     },
     {
-      "amount": 24,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 78,
       "source": "B:1",
       "target": "B:3",
       "type": "UnitHealed",
@@ -4133,27 +2701,21 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitHealed",
     },
     {
-      "kind": "staff",
+      "amount": 12,
+      "hpAfter": 90,
       "source": "B:4",
-      "targets": [
-        {
-          "damage": 1,
-          "hpAfter": 128,
-          "outcome": "crit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
+      "target": "B:3",
+      "type": "UnitHealed",
     },
     {
       "kind": "staff",
       "source": "B:2",
       "targets": [
         {
-          "damage": 0,
-          "hpAfter": 128,
-          "outcome": "dodged",
-          "unit": "A:3",
+          "damage": 1,
+          "hpAfter": 134,
+          "outcome": "hit",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -4198,12 +2760,30 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -4223,21 +2803,21 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
     },
     {
       "amount": 30,
-      "hpAfter": 72,
+      "hpAfter": 48,
       "source": "B:3",
       "target": "B:0",
       "type": "UnitHealed",
     },
     {
-      "amount": 24,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 72,
       "source": "B:4",
       "target": "B:3",
       "type": "UnitHealed",
     },
     {
-      "amount": 18,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 78,
       "source": "B:2",
       "target": "B:0",
       "type": "UnitHealed",
@@ -4248,7 +2828,649 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "targets": [
         {
           "damage": 24,
+          "hpAfter": 54,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 30,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 4,
+      "hp": {
+        "A:0": 134,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 30,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 60,
+      "source": "B:0",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:1",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 90,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "staff",
+      "source": "B:2",
+      "targets": [
+        {
+          "damage": 1,
+          "hpAfter": 133,
+          "outcome": "hit",
+          "unit": "A:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
           "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 0,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 1,
+        "B:3": 1,
+        "B:4": 1,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 48,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:2",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 54,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 30,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 5,
+      "hp": {
+        "A:0": 133,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 30,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 60,
+      "source": "B:0",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:1",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 90,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "staff",
+      "source": "B:2",
+      "targets": [
+        {
+          "damage": 1,
+          "hpAfter": 132,
+          "outcome": "hit",
+          "unit": "A:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 0,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 1,
+        "B:3": 1,
+        "B:4": 1,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 48,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:2",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 0,
+          "hpAfter": 78,
+          "outcome": "dodged",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 54,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 6,
+      "hp": {
+        "A:0": 132,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 54,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:0",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 84,
+      "source": "B:1",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:3",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 6,
+      "hpAfter": 90,
+      "source": "B:4",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "staff",
+      "source": "B:2",
+      "targets": [
+        {
+          "damage": 1,
+          "hpAfter": 131,
+          "outcome": "hit",
+          "unit": "A:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 0,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 1,
+        "B:3": 1,
+        "B:4": 1,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 48,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:2",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 54,
           "outcome": "hit",
           "unit": "B:0",
         },
@@ -4261,8 +3483,114 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "targets": [
         {
           "damage": 36,
-          "hpAfter": 30,
+          "hpAfter": 18,
           "outcome": "crit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 7,
+      "hp": {
+        "A:0": 131,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 18,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 48,
+      "source": "B:0",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:1",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:3",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:4",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:2",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
           "unit": "B:0",
         },
       ],
@@ -4282,33 +3610,549 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #7: the cap
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardEnded",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardEnded",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 0,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 1,
+        "B:3": 1,
+        "B:4": 1,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 48,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:2",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 36,
+          "hpAfter": 42,
+          "outcome": "crit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 8,
+      "hp": {
+        "A:0": 131,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 18,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 48,
+      "source": "B:0",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:1",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:3",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:4",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:2",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 0,
+          "hpAfter": 42,
+          "outcome": "dodged",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 0,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 1,
+        "B:3": 1,
+        "B:4": 1,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 18,
+      "hpAfter": 90,
+      "source": "B:2",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 9,
+      "hp": {
+        "A:0": 131,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 42,
+        "B:1": 90,
+        "B:2": 90,
+        "B:3": 48,
+        "B:4": 90,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 1,
+        "B:1": 1,
+        "B:2": 2,
+        "B:3": 2,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:0",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:1",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 18,
+      "hpAfter": 90,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 12,
+      "hpAfter": 90,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "staff",
+      "source": "B:2",
+      "targets": [
+        {
+          "damage": 1,
+          "hpAfter": 130,
+          "outcome": "crit",
+          "unit": "A:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 66,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 0,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 1,
+        "B:3": 1,
+        "B:4": 1,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 48,
+      "source": "B:3",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 72,
+      "source": "B:4",
+      "target": "B:3",
+      "type": "UnitHealed",
+    },
+    {
+      "amount": 30,
+      "hpAfter": 78,
+      "source": "B:2",
+      "target": "B:0",
+      "type": "UnitHealed",
+    },
+    {
+      "kind": "slash",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 54,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 30,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 48,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "engagement": 10,
       "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 128,
-        "A:4": 128,
+        "A:0": 130,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
         "B:0": 30,
         "B:1": 90,
         "B:2": 90,
-        "B:3": 66,
+        "B:3": 48,
         "B:4": 90,
       },
       "type": "EngagementEnded",
     },
     {
       "hpPct": {
-        "A": 96,
-        "B": 81,
+        "A": 98,
+        "B": 77,
       },
       "type": "BattleEnded",
       "winner": "A",
@@ -4481,7 +4325,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     {
       "source": "B:0",
       "spell": "poison",
-      "target": "A:2",
+      "target": "A:4",
       "type": "StatusApplied",
     },
     {
@@ -4541,10 +4385,10 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "A:3",
       "targets": [
         {
-          "damage": 16,
-          "hpAfter": 124,
+          "damage": 20,
+          "hpAfter": 90,
           "outcome": "hit",
-          "unit": "B:2",
+          "unit": "B:3",
         },
       ],
       "type": "UnitAttacked",
@@ -4568,7 +4412,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 90,
+          "hpAfter": 70,
           "outcome": "hit",
           "unit": "B:3",
         },
@@ -4607,13 +4451,13 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     {
       "source": "A:2",
       "spell": "poison",
-      "target": "B:4",
+      "target": "B:3",
       "type": "StatusApplied",
     },
     {
       "source": "B:0",
       "spell": "poison",
-      "target": "A:1",
+      "target": "A:2",
       "type": "StatusApplied",
     },
     {
@@ -4669,10 +4513,10 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "A:3",
       "targets": [
         {
-          "damage": 20,
-          "hpAfter": 104,
+          "damage": 25,
+          "hpAfter": 45,
           "outcome": "hit",
-          "unit": "B:2",
+          "unit": "B:3",
         },
       ],
       "type": "UnitAttacked",
@@ -4696,7 +4540,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 65,
+          "hpAfter": 20,
           "outcome": "hit",
           "unit": "B:3",
         },
@@ -4718,35 +4562,35 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     },
     {
       "damage": 15,
-      "hpAfter": 75,
-      "type": "PoisonTicked",
-      "unit": "A:1",
-    },
-    {
-      "damage": 15,
       "hpAfter": 70,
       "type": "PoisonTicked",
       "unit": "A:2",
     },
     {
       "damage": 15,
-      "hpAfter": 95,
+      "hpAfter": 76,
       "type": "PoisonTicked",
-      "unit": "B:4",
+      "unit": "A:4",
+    },
+    {
+      "damage": 15,
+      "hpAfter": 5,
+      "type": "PoisonTicked",
+      "unit": "B:3",
     },
     {
       "engagement": 1,
       "hp": {
         "A:0": 90,
-        "A:1": 75,
+        "A:1": 90,
         "A:2": 70,
         "A:3": 104,
-        "A:4": 91,
+        "A:4": 76,
         "B:0": 0,
         "B:1": 140,
-        "B:2": 104,
-        "B:3": 65,
-        "B:4": 95,
+        "B:2": 140,
+        "B:3": 5,
+        "B:4": 110,
       },
       "type": "EngagementEnded",
     },
@@ -4769,7 +4613,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     {
       "source": "A:2",
       "spell": "poison",
-      "target": "B:3",
+      "target": "B:4",
       "type": "StatusApplied",
     },
     {
@@ -4778,12 +4622,16 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 17,
-          "hpAfter": 78,
+          "hpAfter": 0,
           "outcome": "hit",
-          "unit": "B:4",
+          "unit": "B:3",
         },
       ],
       "type": "UnitAttacked",
+    },
+    {
+      "type": "UnitDied",
+      "unit": "B:3",
     },
     {
       "kind": "arrow",
@@ -4791,7 +4639,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 17,
-          "hpAfter": 61,
+          "hpAfter": 93,
           "outcome": "hit",
           "unit": "B:4",
         },
@@ -4799,17 +4647,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "type": "UnitAttacked",
     },
     {
-      "kind": "slash",
-      "source": "B:3",
-      "targets": [
-        {
-          "damage": 9,
-          "hpAfter": 82,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
+      "reason": "dead",
+      "type": "ActionSkipped",
+      "unit": "B:3",
     },
     {
       "kind": "slash",
@@ -4817,7 +4657,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 9,
-          "hpAfter": 73,
+          "hpAfter": 67,
           "outcome": "hit",
           "unit": "A:4",
         },
@@ -4830,7 +4670,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 84,
+          "hpAfter": 120,
           "outcome": "hit",
           "unit": "B:2",
         },
@@ -4843,7 +4683,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 12,
-          "hpAfter": 61,
+          "hpAfter": 55,
           "outcome": "hit",
           "unit": "A:4",
         },
@@ -4855,10 +4695,110 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "A:4",
       "targets": [
         {
+          "damage": 20,
+          "hpAfter": 100,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "B:2",
+      "targets": [
+        {
           "damage": 0,
-          "hpAfter": 65,
+          "hpAfter": 104,
           "outcome": "dodged",
-          "unit": "B:3",
+          "unit": "A:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 0,
+        "B:1": 1,
+        "B:2": 1,
+        "B:3": 0,
+        "B:4": 0,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "source": "A:2",
+      "spell": "poison",
+      "target": "B:2",
+      "type": "StatusApplied",
+    },
+    {
+      "kind": "arrow",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 17,
+          "hpAfter": 76,
+          "outcome": "hit",
+          "unit": "B:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "arrow",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 17,
+          "hpAfter": 59,
+          "outcome": "hit",
+          "unit": "B:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 80,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "B:1",
+      "targets": [
+        {
+          "damage": 12,
+          "hpAfter": 43,
+          "outcome": "hit",
+          "unit": "A:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 60,
+          "outcome": "hit",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -4877,43 +4817,70 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "type": "UnitAttacked",
     },
     {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 1,
-        "A:4": 1,
+      "damage": 15,
+      "hpAfter": 55,
+      "type": "PoisonTicked",
+      "unit": "A:2",
+    },
+    {
+      "damage": 15,
+      "hpAfter": 28,
+      "type": "PoisonTicked",
+      "unit": "A:4",
+    },
+    {
+      "damage": 15,
+      "hpAfter": 45,
+      "type": "PoisonTicked",
+      "unit": "B:2",
+    },
+    {
+      "damage": 15,
+      "hpAfter": 44,
+      "type": "PoisonTicked",
+      "unit": "B:4",
+    },
+    {
+      "engagement": 2,
+      "hp": {
+        "A:0": 90,
+        "A:1": 90,
+        "A:2": 55,
+        "A:3": 92,
+        "A:4": 28,
         "B:0": 0,
-        "B:1": 1,
-        "B:2": 1,
-        "B:3": 1,
-        "B:4": 0,
+        "B:1": 140,
+        "B:2": 45,
+        "B:3": 0,
+        "B:4": 44,
       },
-      "pass": 2,
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 2,
+        "A:4": 2,
+        "B:0": 0,
+        "B:1": 2,
+        "B:2": 2,
+        "B:3": 0,
+        "B:4": 1,
+      },
+      "pass": 1,
       "type": "PassStarted",
     },
     {
       "source": "A:2",
       "spell": "poison",
-      "target": "B:2",
+      "target": "B:1",
       "type": "StatusApplied",
     },
     {
       "kind": "arrow",
       "source": "A:0",
-      "targets": [
-        {
-          "damage": 17,
-          "hpAfter": 44,
-          "outcome": "hit",
-          "unit": "B:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "arrow",
-      "source": "A:1",
       "targets": [
         {
           "damage": 17,
@@ -4925,12 +4892,25 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "type": "UnitAttacked",
     },
     {
+      "kind": "arrow",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 26,
+          "hpAfter": 1,
+          "outcome": "crit",
+          "unit": "B:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
       "kind": "slash",
-      "source": "B:3",
+      "source": "B:4",
       "targets": [
         {
           "damage": 9,
-          "hpAfter": 52,
+          "hpAfter": 19,
           "outcome": "hit",
           "unit": "A:4",
         },
@@ -4943,7 +4923,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 64,
+          "hpAfter": 25,
           "outcome": "hit",
           "unit": "B:2",
         },
@@ -4955,9 +4935,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "B:1",
       "targets": [
         {
-          "damage": 12,
-          "hpAfter": 40,
-          "outcome": "hit",
+          "damage": 0,
+          "hpAfter": 19,
+          "outcome": "dodged",
           "unit": "A:4",
         },
       ],
@@ -4968,10 +4948,10 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "A:4",
       "targets": [
         {
-          "damage": 25,
-          "hpAfter": 40,
-          "outcome": "hit",
-          "unit": "B:3",
+          "damage": 0,
+          "hpAfter": 25,
+          "outcome": "dodged",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -4990,72 +4970,24 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "type": "UnitAttacked",
     },
     {
-      "damage": 15,
-      "hpAfter": 60,
-      "type": "PoisonTicked",
-      "unit": "A:1",
-    },
-    {
-      "damage": 15,
-      "hpAfter": 55,
-      "type": "PoisonTicked",
-      "unit": "A:2",
-    },
-    {
-      "damage": 15,
-      "hpAfter": 49,
-      "type": "PoisonTicked",
-      "unit": "B:2",
-    },
-    {
-      "damage": 15,
-      "hpAfter": 25,
-      "type": "PoisonTicked",
-      "unit": "B:3",
-    },
-    {
-      "damage": 15,
-      "hpAfter": 12,
-      "type": "PoisonTicked",
-      "unit": "B:4",
-    },
-    {
-      "engagement": 2,
-      "hp": {
-        "A:0": 90,
-        "A:1": 60,
-        "A:2": 55,
-        "A:3": 80,
-        "A:4": 40,
-        "B:0": 0,
-        "B:1": 140,
-        "B:2": 49,
-        "B:3": 25,
-        "B:4": 12,
-      },
-      "type": "EngagementEnded",
-    },
-    {
       "actionsRemaining": {
-        "A:0": 2,
-        "A:1": 2,
-        "A:2": 2,
-        "A:3": 2,
-        "A:4": 2,
+        "A:0": 1,
+        "A:1": 1,
+        "A:2": 1,
+        "A:3": 1,
+        "A:4": 1,
         "B:0": 0,
-        "B:1": 2,
-        "B:2": 2,
-        "B:3": 2,
-        "B:4": 1,
+        "B:1": 1,
+        "B:2": 1,
+        "B:3": 0,
+        "B:4": 0,
       },
-      "pass": 1,
+      "pass": 2,
       "type": "PassStarted",
     },
     {
-      "source": "A:2",
-      "spell": "poison",
-      "target": "B:1",
-      "type": "StatusApplied",
+      "type": "ActionFizzled",
+      "unit": "A:2",
     },
     {
       "kind": "arrow",
@@ -5089,30 +5021,12 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     },
     {
       "kind": "slash",
-      "source": "B:3",
-      "targets": [
-        {
-          "damage": 0,
-          "hpAfter": 40,
-          "outcome": "dodged",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "reason": "dead",
-      "type": "ActionSkipped",
-      "unit": "B:4",
-    },
-    {
-      "kind": "slash",
       "source": "A:3",
       "targets": [
         {
-          "damage": 0,
-          "hpAfter": 49,
-          "outcome": "dodged",
+          "damage": 20,
+          "hpAfter": 5,
+          "outcome": "hit",
           "unit": "B:2",
         },
       ],
@@ -5124,7 +5038,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 12,
-          "hpAfter": 28,
+          "hpAfter": 7,
           "outcome": "hit",
           "unit": "A:4",
         },
@@ -5136,134 +5050,22 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "A:4",
       "targets": [
         {
-          "damage": 25,
+          "damage": 20,
           "hpAfter": 0,
           "outcome": "hit",
-          "unit": "B:3",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
     },
     {
       "type": "UnitDied",
-      "unit": "B:3",
+      "unit": "B:2",
     },
     {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 68,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 1,
-        "A:1": 1,
-        "A:2": 1,
-        "A:3": 1,
-        "A:4": 1,
-        "B:0": 0,
-        "B:1": 1,
-        "B:2": 1,
-        "B:3": 0,
-        "B:4": 0,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "type": "ActionFizzled",
-      "unit": "A:2",
-    },
-    {
-      "kind": "arrow",
-      "source": "A:0",
-      "targets": [
-        {
-          "damage": 8,
-          "hpAfter": 41,
-          "outcome": "hit",
-          "unit": "B:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "arrow",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 8,
-          "hpAfter": 124,
-          "outcome": "hit",
-          "unit": "B:1",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:3",
-      "targets": [
-        {
-          "damage": 20,
-          "hpAfter": 21,
-          "outcome": "hit",
-          "unit": "B:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:1",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 16,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:4",
-      "targets": [
-        {
-          "damage": 20,
-          "hpAfter": 1,
-          "outcome": "hit",
-          "unit": "B:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 12,
-          "hpAfter": 56,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "damage": 15,
-      "hpAfter": 45,
-      "type": "PoisonTicked",
-      "unit": "A:1",
+      "reason": "dead",
+      "type": "ActionSkipped",
+      "unit": "B:2",
     },
     {
       "damage": 15,
@@ -5273,30 +5075,30 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     },
     {
       "damage": 15,
-      "hpAfter": 109,
-      "type": "PoisonTicked",
-      "unit": "B:1",
-    },
-    {
-      "damage": 15,
       "hpAfter": 0,
       "type": "PoisonTicked",
-      "unit": "B:2",
+      "unit": "A:4",
     },
     {
       "type": "UnitDied",
-      "unit": "B:2",
+      "unit": "A:4",
+    },
+    {
+      "damage": 15,
+      "hpAfter": 117,
+      "type": "PoisonTicked",
+      "unit": "B:1",
     },
     {
       "engagement": 3,
       "hp": {
         "A:0": 90,
-        "A:1": 45,
+        "A:1": 90,
         "A:2": 40,
-        "A:3": 56,
-        "A:4": 16,
+        "A:3": 80,
+        "A:4": 0,
         "B:0": 0,
-        "B:1": 109,
+        "B:1": 117,
         "B:2": 0,
         "B:3": 0,
         "B:4": 0,
@@ -5309,7 +5111,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
         "A:1": 2,
         "A:2": 2,
         "A:3": 2,
-        "A:4": 2,
+        "A:4": 0,
         "B:0": 0,
         "B:1": 2,
         "B:2": 0,
@@ -5329,7 +5131,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 8,
-          "hpAfter": 101,
+          "hpAfter": 109,
           "outcome": "hit",
           "unit": "B:1",
         },
@@ -5342,7 +5144,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 8,
-          "hpAfter": 93,
+          "hpAfter": 101,
           "outcome": "hit",
           "unit": "B:1",
         },
@@ -5354,10 +5156,10 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "B:1",
       "targets": [
         {
-          "damage": 12,
-          "hpAfter": 4,
+          "damage": 27,
+          "hpAfter": 63,
           "outcome": "hit",
-          "unit": "A:4",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
@@ -5368,20 +5170,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 73,
-          "outcome": "hit",
-          "unit": "B:1",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:4",
-      "targets": [
-        {
-          "damage": 20,
-          "hpAfter": 53,
+          "hpAfter": 81,
           "outcome": "hit",
           "unit": "B:1",
         },
@@ -5394,7 +5183,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
         "A:1": 1,
         "A:2": 1,
         "A:3": 1,
-        "A:4": 1,
+        "A:4": 0,
         "B:0": 0,
         "B:1": 1,
         "B:2": 0,
@@ -5414,7 +5203,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 8,
-          "hpAfter": 45,
+          "hpAfter": 73,
           "outcome": "hit",
           "unit": "B:1",
         },
@@ -5426,9 +5215,9 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "A:1",
       "targets": [
         {
-          "damage": 12,
-          "hpAfter": 33,
-          "outcome": "crit",
+          "damage": 8,
+          "hpAfter": 65,
+          "outcome": "hit",
           "unit": "B:1",
         },
       ],
@@ -5439,17 +5228,13 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "source": "B:1",
       "targets": [
         {
-          "damage": 12,
-          "hpAfter": 0,
+          "damage": 27,
+          "hpAfter": 36,
           "outcome": "hit",
-          "unit": "A:4",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
-    },
-    {
-      "type": "UnitDied",
-      "unit": "A:4",
     },
     {
       "kind": "slash",
@@ -5457,23 +5242,12 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 13,
+          "hpAfter": 45,
           "outcome": "hit",
           "unit": "B:1",
         },
       ],
       "type": "UnitAttacked",
-    },
-    {
-      "reason": "dead",
-      "type": "ActionSkipped",
-      "unit": "A:4",
-    },
-    {
-      "damage": 15,
-      "hpAfter": 30,
-      "type": "PoisonTicked",
-      "unit": "A:1",
     },
     {
       "damage": 15,
@@ -5483,21 +5257,109 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     },
     {
       "damage": 15,
-      "hpAfter": 0,
+      "hpAfter": 30,
       "type": "PoisonTicked",
-      "unit": "B:1",
-    },
-    {
-      "type": "UnitDied",
       "unit": "B:1",
     },
     {
       "engagement": 4,
       "hp": {
         "A:0": 90,
-        "A:1": 30,
+        "A:1": 36,
         "A:2": 25,
-        "A:3": 56,
+        "A:3": 80,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 30,
+        "B:2": 0,
+        "B:3": 0,
+        "B:4": 0,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 2,
+        "A:2": 2,
+        "A:3": 2,
+        "A:4": 0,
+        "B:0": 0,
+        "B:1": 2,
+        "B:2": 0,
+        "B:3": 0,
+        "B:4": 0,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "type": "ActionFizzled",
+      "unit": "A:2",
+    },
+    {
+      "kind": "arrow",
+      "source": "A:0",
+      "targets": [
+        {
+          "damage": 8,
+          "hpAfter": 22,
+          "outcome": "hit",
+          "unit": "B:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "arrow",
+      "source": "A:1",
+      "targets": [
+        {
+          "damage": 8,
+          "hpAfter": 14,
+          "outcome": "hit",
+          "unit": "B:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "B:1",
+      "targets": [
+        {
+          "damage": 27,
+          "hpAfter": 9,
+          "outcome": "hit",
+          "unit": "A:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 20,
+          "hpAfter": 0,
+          "outcome": "hit",
+          "unit": "B:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "type": "UnitDied",
+      "unit": "B:1",
+    },
+    {
+      "engagement": 5,
+      "hp": {
+        "A:0": 90,
+        "A:1": 9,
+        "A:2": 25,
+        "A:3": 80,
         "A:4": 0,
         "B:0": 0,
         "B:1": 0,
@@ -5509,7 +5371,7 @@ exports[`golden battles (story 1.10 — until-wipeout mode) > golden #8: persist
     },
     {
       "hpPct": {
-        "A": 36,
+        "A": 37,
         "B": 0,
       },
       "type": "BattleEnded",
@@ -5729,7 +5591,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     {
       "source": "A:0",
       "spell": "confusion",
-      "target": "B:4",
+      "target": "B:1",
       "type": "StatusApplied",
     },
     {
@@ -5737,10 +5599,10 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:4",
       "targets": [
         {
-          "damage": 18,
-          "hpAfter": 72,
+          "damage": 7,
+          "hpAfter": 121,
           "outcome": "hit",
-          "unit": "B:4",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -5750,10 +5612,10 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "B:4",
       "targets": [
         {
-          "damage": 28,
-          "hpAfter": 57,
+          "damage": 19,
+          "hpAfter": 66,
           "outcome": "hit",
-          "unit": "A:0",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
@@ -5790,7 +5652,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 60,
+          "hpAfter": 41,
           "outcome": "hit",
           "unit": "A:1",
         },
@@ -5819,7 +5681,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "targets": [
         {
           "damage": 8,
-          "hpAfter": 120,
+          "hpAfter": 113,
           "outcome": "hit",
           "unit": "B:2",
         },
@@ -5868,7 +5730,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     {
       "source": "A:0",
       "spell": "confusion",
-      "target": "B:3",
+      "target": "B:2",
       "type": "StatusApplied",
     },
     {
@@ -5876,10 +5738,10 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:4",
       "targets": [
         {
-          "damage": 18,
-          "hpAfter": 54,
+          "damage": 7,
+          "hpAfter": 106,
           "outcome": "hit",
-          "unit": "B:4",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -5889,10 +5751,10 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "B:4",
       "targets": [
         {
-          "damage": 42,
-          "hpAfter": 15,
-          "outcome": "crit",
-          "unit": "A:0",
+          "damage": 19,
+          "hpAfter": 22,
+          "outcome": "hit",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
@@ -5902,9 +5764,9 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:3",
       "targets": [
         {
-          "damage": 25,
-          "hpAfter": 35,
-          "outcome": "hit",
+          "damage": 0,
+          "hpAfter": 60,
+          "outcome": "dodged",
           "unit": "B:0",
         },
       ],
@@ -5916,7 +5778,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 35,
+          "hpAfter": 0,
           "outcome": "hit",
           "unit": "A:1",
         },
@@ -5924,35 +5786,39 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "type": "UnitAttacked",
     },
     {
+      "type": "UnitDied",
+      "unit": "A:1",
+    },
+    {
       "engagement": 1,
       "hp": {
-        "A:0": 15,
-        "A:1": 35,
+        "A:0": 85,
+        "A:1": 0,
         "A:2": 51,
         "A:3": 120,
         "A:4": 90,
-        "B:0": 35,
+        "B:0": 60,
         "B:1": 68,
-        "B:2": 120,
+        "B:2": 106,
         "B:3": 110,
-        "B:4": 54,
+        "B:4": 90,
       },
       "type": "EngagementEnded",
     },
     {
       "spell": "confusion",
       "type": "StatusCleared",
-      "unit": "B:3",
+      "unit": "B:1",
     },
     {
       "spell": "confusion",
       "type": "StatusCleared",
-      "unit": "B:4",
+      "unit": "B:2",
     },
     {
       "actionsRemaining": {
         "A:0": 2,
-        "A:1": 2,
+        "A:1": 0,
         "A:2": 2,
         "A:3": 2,
         "A:4": 2,
@@ -5980,19 +5846,6 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     },
     {
       "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 8,
-          "hpAfter": 112,
-          "outcome": "hit",
-          "unit": "B:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
       "source": "B:1",
       "targets": [
         {
@@ -6009,9 +5862,9 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:2",
       "targets": [
         {
-          "damage": 17,
-          "hpAfter": 51,
-          "outcome": "hit",
+          "damage": 0,
+          "hpAfter": 68,
+          "outcome": "dodged",
           "unit": "B:1",
         },
       ],
@@ -6020,7 +5873,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     {
       "source": "A:0",
       "spell": "confusion",
-      "target": "B:4",
+      "target": "B:1",
       "type": "StatusApplied",
     },
     {
@@ -6028,27 +5881,23 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:4",
       "targets": [
         {
-          "damage": 18,
-          "hpAfter": 36,
+          "damage": 7,
+          "hpAfter": 99,
           "outcome": "hit",
-          "unit": "B:4",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
-    },
-    {
-      "type": "ActionMisfired",
-      "unit": "B:4",
     },
     {
       "kind": "arrow",
       "source": "B:4",
       "targets": [
         {
-          "damage": 7,
-          "hpAfter": 105,
+          "damage": 18,
+          "hpAfter": 72,
           "outcome": "hit",
-          "unit": "B:2",
+          "unit": "A:4",
         },
       ],
       "type": "UnitAttacked",
@@ -6072,9 +5921,9 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "targets": [
         {
           "damage": 25,
-          "hpAfter": 10,
+          "hpAfter": 26,
           "outcome": "hit",
-          "unit": "A:1",
+          "unit": "A:2",
         },
       ],
       "type": "UnitAttacked",
@@ -6084,9 +5933,9 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:3",
       "targets": [
         {
-          "damage": 0,
+          "damage": 25,
           "hpAfter": 35,
-          "outcome": "dodged",
+          "outcome": "hit",
           "unit": "B:0",
         },
       ],
@@ -6095,7 +5944,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     {
       "actionsRemaining": {
         "A:0": 1,
-        "A:1": 1,
+        "A:1": 0,
         "A:2": 1,
         "A:3": 1,
         "A:4": 1,
@@ -6122,17 +5971,8 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "type": "UnitAttacked",
     },
     {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 8,
-          "hpAfter": 97,
-          "outcome": "hit",
-          "unit": "B:2",
-        },
-      ],
-      "type": "UnitAttacked",
+      "type": "ActionMisfired",
+      "unit": "B:1",
     },
     {
       "kind": "slash",
@@ -6140,9 +5980,9 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "targets": [
         {
           "damage": 17,
-          "hpAfter": 34,
+          "hpAfter": 18,
           "outcome": "hit",
-          "unit": "A:2",
+          "unit": "B:0",
         },
       ],
       "type": "UnitAttacked",
@@ -6153,7 +5993,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "targets": [
         {
           "damage": 17,
-          "hpAfter": 34,
+          "hpAfter": 51,
           "outcome": "hit",
           "unit": "B:1",
         },
@@ -6163,7 +6003,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     {
       "source": "A:0",
       "spell": "confusion",
-      "target": "B:3",
+      "target": "B:2",
       "type": "StatusApplied",
     },
     {
@@ -6171,10 +6011,10 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:4",
       "targets": [
         {
-          "damage": 18,
-          "hpAfter": 18,
+          "damage": 7,
+          "hpAfter": 92,
           "outcome": "hit",
-          "unit": "B:4",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -6184,154 +6024,8 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "B:4",
       "targets": [
         {
-          "damage": 28,
-          "hpAfter": 0,
-          "outcome": "hit",
-          "unit": "A:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "UnitDied",
-      "unit": "A:0",
-    },
-    {
-      "side": "A",
-      "type": "LeaderFell",
-      "unit": "A:0",
-    },
-    {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 31,
-          "hpAfter": 0,
-          "outcome": "hit",
-          "unit": "A:1",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "type": "UnitDied",
-      "unit": "A:1",
-    },
-    {
-      "kind": "slash",
-      "source": "A:3",
-      "targets": [
-        {
           "damage": 18,
-          "hpAfter": 17,
-          "outcome": "hit",
-          "unit": "B:0",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "engagement": 2,
-      "hp": {
-        "A:0": 0,
-        "A:1": 0,
-        "A:2": 34,
-        "A:3": 92,
-        "A:4": 90,
-        "B:0": 17,
-        "B:1": 34,
-        "B:2": 97,
-        "B:3": 110,
-        "B:4": 18,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "spell": "confusion",
-      "type": "StatusCleared",
-      "unit": "B:3",
-    },
-    {
-      "spell": "confusion",
-      "type": "StatusCleared",
-      "unit": "B:4",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 0,
-        "A:1": 0,
-        "A:2": 2,
-        "A:3": 2,
-        "A:4": 2,
-        "B:0": 2,
-        "B:1": 2,
-        "B:2": 2,
-        "B:3": 1,
-        "B:4": 2,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "kind": "slash",
-      "source": "B:0",
-      "targets": [
-        {
-          "damage": 10,
-          "hpAfter": 82,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:2",
-      "targets": [
-        {
-          "damage": 0,
-          "hpAfter": 34,
-          "outcome": "dodged",
-          "unit": "B:1",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:1",
-      "targets": [
-        {
-          "damage": 21,
-          "hpAfter": 13,
-          "outcome": "hit",
-          "unit": "A:2",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "arrow",
-      "source": "A:4",
-      "targets": [
-        {
-          "damage": 13,
-          "hpAfter": 5,
-          "outcome": "hit",
-          "unit": "B:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "arrow",
-      "source": "B:4",
-      "targets": [
-        {
-          "damage": 22,
-          "hpAfter": 68,
+          "hpAfter": 54,
           "outcome": "hit",
           "unit": "A:4",
         },
@@ -6339,14 +6033,18 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "type": "UnitAttacked",
     },
     {
+      "type": "ActionMisfired",
+      "unit": "B:2",
+    },
+    {
       "kind": "slash",
-      "source": "B:3",
+      "source": "B:2",
       "targets": [
         {
-          "damage": 15,
-          "hpAfter": 67,
+          "damage": 36,
+          "hpAfter": 54,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "B:4",
         },
       ],
       "type": "UnitAttacked",
@@ -6356,7 +6054,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:3",
       "targets": [
         {
-          "damage": 18,
+          "damage": 25,
           "hpAfter": 0,
           "outcome": "hit",
           "unit": "B:0",
@@ -6374,11 +6072,141 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "unit": "B:0",
     },
     {
+      "engagement": 2,
+      "hp": {
+        "A:0": 85,
+        "A:1": 0,
+        "A:2": 26,
+        "A:3": 92,
+        "A:4": 54,
+        "B:0": 0,
+        "B:1": 51,
+        "B:2": 92,
+        "B:3": 110,
+        "B:4": 54,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "spell": "confusion",
+      "type": "StatusCleared",
+      "unit": "B:1",
+    },
+    {
+      "spell": "confusion",
+      "type": "StatusCleared",
+      "unit": "B:2",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 0,
+        "A:2": 2,
+        "A:3": 2,
+        "A:4": 2,
+        "B:0": 0,
+        "B:1": 2,
+        "B:2": 2,
+        "B:3": 1,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "kind": "slash",
+      "source": "A:2",
+      "targets": [
+        {
+          "damage": 21,
+          "hpAfter": 30,
+          "outcome": "hit",
+          "unit": "B:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "B:1",
+      "targets": [
+        {
+          "damage": 12,
+          "hpAfter": 14,
+          "outcome": "hit",
+          "unit": "A:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "source": "A:0",
+      "spell": "confusion",
+      "target": "B:1",
+      "type": "StatusApplied",
+    },
+    {
+      "kind": "arrow",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 12,
+          "hpAfter": 80,
+          "outcome": "crit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "arrow",
+      "source": "B:4",
+      "targets": [
+        {
+          "damage": 13,
+          "hpAfter": 41,
+          "outcome": "hit",
+          "unit": "A:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "B:3",
+      "targets": [
+        {
+          "damage": 9,
+          "hpAfter": 83,
+          "outcome": "hit",
+          "unit": "A:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 31,
+          "hpAfter": 0,
+          "outcome": "hit",
+          "unit": "B:1",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "type": "UnitDied",
+      "unit": "B:1",
+    },
+    {
       "kind": "slash",
       "source": "B:2",
       "targets": [
         {
-          "damage": 22,
+          "damage": 18,
           "hpAfter": 0,
           "outcome": "hit",
           "unit": "A:2",
@@ -6392,13 +6220,13 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     },
     {
       "actionsRemaining": {
-        "A:0": 0,
+        "A:0": 1,
         "A:1": 0,
         "A:2": 0,
         "A:3": 1,
         "A:4": 1,
         "B:0": 0,
-        "B:1": 1,
+        "B:1": 0,
         "B:2": 1,
         "B:3": 0,
         "B:4": 1,
@@ -6407,12 +6235,143 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "type": "PassStarted",
     },
     {
-      "kind": "slash",
-      "source": "B:1",
+      "source": "A:0",
+      "spell": "confusion",
+      "target": "B:2",
+      "type": "StatusApplied",
+    },
+    {
+      "kind": "arrow",
+      "source": "A:4",
       "targets": [
         {
-          "damage": 7,
-          "hpAfter": 60,
+          "damage": 8,
+          "hpAfter": 72,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "arrow",
+      "source": "B:4",
+      "targets": [
+        {
+          "damage": 13,
+          "hpAfter": 28,
+          "outcome": "hit",
+          "unit": "A:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 25,
+          "hpAfter": 85,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "type": "ActionMisfired",
+      "unit": "B:2",
+    },
+    {
+      "kind": "slash",
+      "source": "B:2",
+      "targets": [
+        {
+          "damage": 33,
+          "hpAfter": 21,
+          "outcome": "hit",
+          "unit": "B:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "engagement": 3,
+      "hp": {
+        "A:0": 85,
+        "A:1": 0,
+        "A:2": 0,
+        "A:3": 83,
+        "A:4": 28,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 72,
+        "B:3": 85,
+        "B:4": 21,
+      },
+      "type": "EngagementEnded",
+    },
+    {
+      "spell": "confusion",
+      "type": "StatusCleared",
+      "unit": "B:2",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 2,
+        "A:1": 0,
+        "A:2": 0,
+        "A:3": 2,
+        "A:4": 2,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 2,
+        "B:3": 1,
+        "B:4": 2,
+      },
+      "pass": 1,
+      "type": "PassStarted",
+    },
+    {
+      "source": "A:0",
+      "spell": "confusion",
+      "target": "B:2",
+      "type": "StatusApplied",
+    },
+    {
+      "kind": "arrow",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 8,
+          "hpAfter": 64,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "arrow",
+      "source": "B:4",
+      "targets": [
+        {
+          "damage": 13,
+          "hpAfter": 15,
+          "outcome": "hit",
+          "unit": "A:4",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "B:3",
+      "targets": [
+        {
+          "damage": 9,
+          "hpAfter": 74,
           "outcome": "hit",
           "unit": "A:3",
         },
@@ -6420,11 +6379,97 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "type": "UnitAttacked",
     },
     {
+      "type": "ActionMisfired",
+      "unit": "B:2",
+    },
+    {
+      "kind": "slash",
+      "source": "B:2",
+      "targets": [
+        {
+          "damage": 18,
+          "hpAfter": 67,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 25,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "actionsRemaining": {
+        "A:0": 1,
+        "A:1": 0,
+        "A:2": 0,
+        "A:3": 1,
+        "A:4": 1,
+        "B:0": 0,
+        "B:1": 0,
+        "B:2": 1,
+        "B:3": 0,
+        "B:4": 1,
+      },
+      "pass": 2,
+      "type": "PassStarted",
+    },
+    {
+      "source": "A:0",
+      "spell": "confusion",
+      "target": "B:4",
+      "type": "StatusApplied",
+    },
+    {
       "kind": "arrow",
       "source": "A:4",
       "targets": [
         {
-          "damage": 16,
+          "damage": 8,
+          "hpAfter": 56,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "type": "ActionMisfired",
+      "unit": "B:4",
+    },
+    {
+      "kind": "arrow",
+      "source": "B:4",
+      "targets": [
+        {
+          "damage": 6,
+          "hpAfter": 50,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
+    },
+    {
+      "type": "ActionMisfired",
+      "unit": "B:2",
+    },
+    {
+      "kind": "slash",
+      "source": "B:2",
+      "targets": [
+        {
+          "damage": 33,
           "hpAfter": 0,
           "outcome": "hit",
           "unit": "B:4",
@@ -6437,61 +6482,48 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "unit": "B:4",
     },
     {
-      "reason": "dead",
-      "type": "ActionSkipped",
-      "unit": "B:4",
-    },
-    {
       "kind": "slash",
       "source": "A:3",
       "targets": [
         {
-          "damage": 22,
-          "hpAfter": 12,
+          "damage": 25,
+          "hpAfter": 17,
           "outcome": "hit",
-          "unit": "B:1",
+          "unit": "B:3",
         },
       ],
       "type": "UnitAttacked",
     },
     {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 33,
-          "hpAfter": 35,
-          "outcome": "hit",
-          "unit": "A:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "engagement": 3,
+      "engagement": 4,
       "hp": {
-        "A:0": 0,
+        "A:0": 85,
         "A:1": 0,
         "A:2": 0,
-        "A:3": 60,
-        "A:4": 35,
+        "A:3": 74,
+        "A:4": 15,
         "B:0": 0,
-        "B:1": 12,
-        "B:2": 97,
-        "B:3": 110,
+        "B:1": 0,
+        "B:2": 50,
+        "B:3": 17,
         "B:4": 0,
       },
       "type": "EngagementEnded",
     },
     {
+      "spell": "confusion",
+      "type": "StatusCleared",
+      "unit": "B:2",
+    },
+    {
       "actionsRemaining": {
-        "A:0": 0,
+        "A:0": 2,
         "A:1": 0,
         "A:2": 0,
         "A:3": 2,
         "A:4": 2,
         "B:0": 0,
-        "B:1": 2,
+        "B:1": 0,
         "B:2": 2,
         "B:3": 1,
         "B:4": 0,
@@ -6500,27 +6532,20 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "type": "PassStarted",
     },
     {
-      "kind": "slash",
-      "source": "B:1",
-      "targets": [
-        {
-          "damage": 7,
-          "hpAfter": 53,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
+      "source": "A:0",
+      "spell": "confusion",
+      "target": "B:2",
+      "type": "StatusApplied",
     },
     {
       "kind": "arrow",
       "source": "A:4",
       "targets": [
         {
-          "damage": 12,
-          "hpAfter": 98,
+          "damage": 8,
+          "hpAfter": 42,
           "outcome": "hit",
-          "unit": "B:3",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -6530,8 +6555,8 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "B:3",
       "targets": [
         {
-          "damage": 11,
-          "hpAfter": 42,
+          "damage": 9,
+          "hpAfter": 65,
           "outcome": "hit",
           "unit": "A:3",
         },
@@ -6543,9 +6568,9 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "B:2",
       "targets": [
         {
-          "damage": 33,
-          "hpAfter": 2,
-          "outcome": "hit",
+          "damage": 0,
+          "hpAfter": 15,
+          "outcome": "dodged",
           "unit": "A:4",
         },
       ],
@@ -6556,21 +6581,21 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:3",
       "targets": [
         {
-          "damage": 22,
+          "damage": 25,
           "hpAfter": 0,
           "outcome": "hit",
-          "unit": "B:1",
+          "unit": "B:3",
         },
       ],
       "type": "UnitAttacked",
     },
     {
       "type": "UnitDied",
-      "unit": "B:1",
+      "unit": "B:3",
     },
     {
       "actionsRemaining": {
-        "A:0": 0,
+        "A:0": 1,
         "A:1": 0,
         "A:2": 0,
         "A:3": 1,
@@ -6585,14 +6610,18 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "type": "PassStarted",
     },
     {
+      "type": "ActionFizzled",
+      "unit": "A:0",
+    },
+    {
       "kind": "arrow",
       "source": "A:4",
       "targets": [
         {
-          "damage": 12,
-          "hpAfter": 86,
+          "damage": 8,
+          "hpAfter": 34,
           "outcome": "hit",
-          "unit": "B:3",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -6602,7 +6631,7 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "B:2",
       "targets": [
         {
-          "damage": 33,
+          "damage": 27,
           "hpAfter": 0,
           "outcome": "hit",
           "unit": "A:4",
@@ -6619,123 +6648,10 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
       "source": "A:3",
       "targets": [
         {
-          "damage": 18,
-          "hpAfter": 68,
+          "damage": 20,
+          "hpAfter": 14,
           "outcome": "hit",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "engagement": 4,
-      "hp": {
-        "A:0": 0,
-        "A:1": 0,
-        "A:2": 0,
-        "A:3": 42,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 97,
-        "B:3": 68,
-        "B:4": 0,
-      },
-      "type": "EngagementEnded",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 0,
-        "A:1": 0,
-        "A:2": 0,
-        "A:3": 2,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 2,
-        "B:3": 1,
-        "B:4": 0,
-      },
-      "pass": 1,
-      "type": "PassStarted",
-    },
-    {
-      "kind": "slash",
-      "source": "B:3",
-      "targets": [
-        {
-          "damage": 11,
-          "hpAfter": 31,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 15,
-          "hpAfter": 16,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:3",
-      "targets": [
-        {
-          "damage": 0,
-          "hpAfter": 68,
-          "outcome": "dodged",
-          "unit": "B:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "actionsRemaining": {
-        "A:0": 0,
-        "A:1": 0,
-        "A:2": 0,
-        "A:3": 1,
-        "A:4": 0,
-        "B:0": 0,
-        "B:1": 0,
-        "B:2": 1,
-        "B:3": 0,
-        "B:4": 0,
-      },
-      "pass": 2,
-      "type": "PassStarted",
-    },
-    {
-      "kind": "slash",
-      "source": "B:2",
-      "targets": [
-        {
-          "damage": 15,
-          "hpAfter": 1,
-          "outcome": "hit",
-          "unit": "A:3",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:3",
-      "targets": [
-        {
-          "damage": 18,
-          "hpAfter": 50,
-          "outcome": "hit",
-          "unit": "B:3",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
@@ -6743,22 +6659,27 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
     {
       "engagement": 5,
       "hp": {
-        "A:0": 0,
+        "A:0": 85,
         "A:1": 0,
         "A:2": 0,
-        "A:3": 1,
+        "A:3": 65,
         "A:4": 0,
         "B:0": 0,
         "B:1": 0,
-        "B:2": 97,
-        "B:3": 50,
+        "B:2": 14,
+        "B:3": 0,
         "B:4": 0,
       },
       "type": "EngagementEnded",
     },
     {
+      "spell": "confusion",
+      "type": "StatusCleared",
+      "unit": "B:2",
+    },
+    {
       "actionsRemaining": {
-        "A:0": 0,
+        "A:0": 2,
         "A:1": 0,
         "A:2": 0,
         "A:3": 2,
@@ -6766,52 +6687,58 @@ exports[`golden battles (story 4.6 — crits & dodge) > golden #9: one battle ex
         "B:0": 0,
         "B:1": 0,
         "B:2": 2,
-        "B:3": 1,
+        "B:3": 0,
         "B:4": 0,
       },
       "pass": 1,
       "type": "PassStarted",
     },
     {
+      "source": "A:0",
+      "spell": "confusion",
+      "target": "B:2",
+      "type": "StatusApplied",
+    },
+    {
       "kind": "slash",
-      "source": "B:3",
+      "source": "A:3",
       "targets": [
         {
-          "damage": 11,
+          "damage": 20,
           "hpAfter": 0,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "B:2",
         },
       ],
       "type": "UnitAttacked",
     },
     {
       "type": "UnitDied",
-      "unit": "A:3",
+      "unit": "B:2",
     },
     {
       "engagement": 6,
       "hp": {
-        "A:0": 0,
+        "A:0": 85,
         "A:1": 0,
         "A:2": 0,
-        "A:3": 0,
+        "A:3": 65,
         "A:4": 0,
         "B:0": 0,
         "B:1": 0,
-        "B:2": 97,
-        "B:3": 50,
+        "B:2": 0,
+        "B:3": 0,
         "B:4": 0,
       },
       "type": "EngagementEnded",
     },
     {
       "hpPct": {
-        "A": 0,
-        "B": 28,
+        "A": 30,
+        "B": 0,
       },
       "type": "BattleEnded",
-      "winner": "B",
+      "winner": "A",
     },
   ],
   "logVersion": 4,
@@ -7345,7 +7272,7 @@ exports[`golden battles (story 4.8 — monsters in the engine) > golden #11: the
           "damage": 10,
           "hpAfter": 130,
           "outcome": "crit",
-          "unit": "A:3",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
@@ -7356,9 +7283,9 @@ exports[`golden battles (story 4.8 — monsters in the engine) > golden #11: the
       "targets": [
         {
           "damage": 0,
-          "hpAfter": 140,
+          "hpAfter": 300,
           "outcome": "dodged",
-          "unit": "A:2",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -7469,7 +7396,7 @@ exports[`golden battles (story 4.8 — monsters in the engine) > golden #11: the
           "damage": 3,
           "hpAfter": 127,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
@@ -7483,10 +7410,10 @@ exports[`golden battles (story 4.8 — monsters in the engine) > golden #11: the
       "source": "B:1",
       "targets": [
         {
-          "damage": 7,
-          "hpAfter": 131,
+          "damage": 6,
+          "hpAfter": 286,
           "outcome": "hit",
-          "unit": "A:2",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -7497,7 +7424,7 @@ exports[`golden battles (story 4.8 — monsters in the engine) > golden #11: the
       "targets": [
         {
           "damage": 8,
-          "hpAfter": 284,
+          "hpAfter": 278,
           "outcome": "hit",
           "unit": "A:0",
         },
@@ -7527,10 +7454,10 @@ exports[`golden battles (story 4.8 — monsters in the engine) > golden #11: the
     {
       "engagement": 1,
       "hp": {
-        "A:0": 284,
-        "A:1": 140,
-        "A:2": 131,
-        "A:3": 127,
+        "A:0": 278,
+        "A:1": 127,
+        "A:2": 138,
+        "A:3": 140,
         "B:0": 90,
         "B:1": 90,
         "B:2": 90,
@@ -7714,7 +7641,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
           "damage": 1,
           "hpAfter": 139,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -7727,7 +7654,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
           "damage": 1,
           "hpAfter": 138,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -7740,7 +7667,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
           "damage": 1,
           "hpAfter": 139,
           "outcome": "hit",
-          "unit": "A:4",
+          "unit": "A:2",
         },
       ],
       "type": "UnitAttacked",
@@ -7751,9 +7678,9 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
       "targets": [
         {
           "damage": 1,
-          "hpAfter": 138,
+          "hpAfter": 139,
           "outcome": "hit",
-          "unit": "A:4",
+          "unit": "A:1",
         },
       ],
       "type": "UnitAttacked",
@@ -7766,7 +7693,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
           "damage": 1,
           "hpAfter": 137,
           "outcome": "hit",
-          "unit": "A:3",
+          "unit": "A:0",
         },
       ],
       "type": "UnitAttacked",
@@ -7811,12 +7738,30 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 18,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 24,
+          "hpAfter": 42,
+          "outcome": "hit",
+          "unit": "B:3",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -7836,21 +7781,21 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
     },
     {
       "amount": 30,
-      "hpAfter": 72,
+      "hpAfter": 48,
       "source": "B:3",
       "target": "B:0",
       "type": "UnitHealed",
     },
     {
-      "amount": 24,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 72,
       "source": "B:4",
       "target": "B:3",
       "type": "UnitHealed",
     },
     {
-      "amount": 18,
-      "hpAfter": 90,
+      "amount": 30,
+      "hpAfter": 78,
       "source": "B:2",
       "target": "B:0",
       "type": "UnitHealed",
@@ -7861,7 +7806,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
       "targets": [
         {
           "damage": 24,
-          "hpAfter": 66,
+          "hpAfter": 54,
           "outcome": "hit",
           "unit": "B:0",
         },
@@ -7874,7 +7819,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
       "targets": [
         {
           "damage": 24,
-          "hpAfter": 42,
+          "hpAfter": 30,
           "outcome": "hit",
           "unit": "B:0",
         },
@@ -7887,7 +7832,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
       "targets": [
         {
           "damage": 24,
-          "hpAfter": 66,
+          "hpAfter": 48,
           "outcome": "hit",
           "unit": "B:3",
         },
@@ -7895,25 +7840,17 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
       "engagement": 1,
       "hp": {
-        "A:0": 140,
-        "A:1": 140,
-        "A:2": 140,
-        "A:3": 137,
-        "A:4": 138,
-        "B:0": 42,
+        "A:0": 137,
+        "A:1": 139,
+        "A:2": 139,
+        "A:3": 140,
+        "A:4": 140,
+        "B:0": 30,
         "B:1": 90,
         "B:2": 90,
-        "B:3": 66,
+        "B:3": 48,
         "B:4": 90,
       },
       "type": "EngagementEnded",
@@ -7921,7 +7858,7 @@ exports[`golden battles > golden #1: knights grind through a healing cleric colu
     {
       "hpPct": {
         "A": 99,
-        "B": 84,
+        "B": 77,
       },
       "type": "BattleEnded",
       "winner": "A",
@@ -8088,7 +8025,7 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
     {
       "source": "B:2",
       "spell": "sleep",
-      "target": "A:4",
+      "target": "A:1",
       "type": "StatusApplied",
     },
     {
@@ -8096,26 +8033,18 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
       "source": "A:2",
       "targets": [
         {
-          "damage": 27,
-          "hpAfter": 63,
-          "outcome": "hit",
-          "unit": "B:4",
-        },
-      ],
-      "type": "UnitAttacked",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
-      "targets": [
-        {
-          "damage": 16,
-          "hpAfter": 94,
+          "damage": 14,
+          "hpAfter": 96,
           "outcome": "hit",
           "unit": "B:0",
         },
       ],
       "type": "UnitAttacked",
+    },
+    {
+      "reason": "asleep",
+      "type": "ActionSkipped",
+      "unit": "A:1",
     },
     {
       "kind": "slash",
@@ -8157,15 +8086,17 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
       "type": "UnitAttacked",
     },
     {
-      "reason": "asleep",
-      "type": "ActionSkipped",
-      "unit": "A:4",
+      "amount": 16,
+      "hpAfter": 110,
+      "source": "A:4",
+      "target": "A:3",
+      "type": "UnitHealed",
     },
     {
-      "amount": 27,
-      "hpAfter": 90,
+      "amount": 14,
+      "hpAfter": 110,
       "source": "B:4",
-      "target": "B:4",
+      "target": "B:0",
       "type": "UnitHealed",
     },
     {
@@ -8174,7 +8105,7 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 74,
+          "hpAfter": 90,
           "outcome": "hit",
           "unit": "A:3",
         },
@@ -8187,7 +8118,7 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 74,
+          "hpAfter": 90,
           "outcome": "hit",
           "unit": "B:0",
         },
@@ -8213,26 +8144,26 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
     {
       "source": "B:2",
       "spell": "sleep",
-      "target": "A:2",
+      "target": "A:4",
       "type": "StatusApplied",
     },
     {
-      "reason": "asleep",
-      "type": "ActionSkipped",
-      "unit": "A:2",
-    },
-    {
-      "kind": "slash",
-      "source": "A:1",
+      "kind": "arrow",
+      "source": "A:2",
       "targets": [
         {
-          "damage": 16,
-          "hpAfter": 58,
+          "damage": 14,
+          "hpAfter": 76,
           "outcome": "hit",
           "unit": "B:0",
         },
       ],
       "type": "UnitAttacked",
+    },
+    {
+      "reason": "asleep",
+      "type": "ActionSkipped",
+      "unit": "A:1",
     },
     {
       "kind": "slash",
@@ -8267,7 +8198,7 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
     },
     {
       "amount": 30,
-      "hpAfter": 88,
+      "hpAfter": 106,
       "source": "B:4",
       "target": "B:0",
       "type": "UnitHealed",
@@ -8278,7 +8209,7 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 54,
+          "hpAfter": 70,
           "outcome": "hit",
           "unit": "A:3",
         },
@@ -8291,7 +8222,7 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
       "targets": [
         {
           "damage": 20,
-          "hpAfter": 68,
+          "hpAfter": 86,
           "outcome": "hit",
           "unit": "B:0",
         },
@@ -8304,9 +8235,9 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
         "A:0": 116,
         "A:1": 110,
         "A:2": 90,
-        "A:3": 54,
+        "A:3": 70,
         "A:4": 90,
-        "B:0": 68,
+        "B:0": 86,
         "B:1": 110,
         "B:2": 85,
         "B:3": 116,
@@ -8316,8 +8247,8 @@ exports[`golden battles > golden #2: an HP-percentage decision — the water wit
     },
     {
       "hpPct": {
-        "A": 85,
-        "B": 87,
+        "A": 88,
+        "B": 91,
       },
       "type": "BattleEnded",
       "winner": "B",
@@ -8560,20 +8491,56 @@ exports[`golden battles > golden #3: an exact-tie draw — mirrored knight walls
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:3",
+      "kind": "slash",
+      "source": "A:3",
+      "targets": [
+        {
+          "damage": 16,
+          "hpAfter": 108,
+          "outcome": "hit",
+          "unit": "B:2",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "B:3",
+      "kind": "slash",
+      "source": "B:3",
+      "targets": [
+        {
+          "damage": 16,
+          "hpAfter": 108,
+          "outcome": "hit",
+          "unit": "A:2",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "A:4",
+      "kind": "slash",
+      "source": "A:4",
+      "targets": [
+        {
+          "damage": 16,
+          "hpAfter": 108,
+          "outcome": "hit",
+          "unit": "B:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
-      "type": "GuardRaised",
-      "unit": "B:4",
+      "kind": "slash",
+      "source": "B:4",
+      "targets": [
+        {
+          "damage": 16,
+          "hpAfter": 108,
+          "outcome": "hit",
+          "unit": "A:0",
+        },
+      ],
+      "type": "UnitAttacked",
     },
     {
       "actionsRemaining": {
@@ -8597,7 +8564,7 @@ exports[`golden battles > golden #3: an exact-tie draw — mirrored knight walls
       "targets": [
         {
           "damage": 16,
-          "hpAfter": 108,
+          "hpAfter": 92,
           "outcome": "hit",
           "unit": "B:2",
         },
@@ -8610,7 +8577,7 @@ exports[`golden battles > golden #3: an exact-tie draw — mirrored knight walls
       "targets": [
         {
           "damage": 16,
-          "hpAfter": 108,
+          "hpAfter": 92,
           "outcome": "hit",
           "unit": "A:2",
         },
@@ -8649,7 +8616,7 @@ exports[`golden battles > golden #3: an exact-tie draw — mirrored knight walls
       "targets": [
         {
           "damage": 16,
-          "hpAfter": 108,
+          "hpAfter": 92,
           "outcome": "hit",
           "unit": "B:0",
         },
@@ -8662,7 +8629,7 @@ exports[`golden battles > golden #3: an exact-tie draw — mirrored knight walls
       "targets": [
         {
           "damage": 16,
-          "hpAfter": 108,
+          "hpAfter": 92,
           "outcome": "hit",
           "unit": "A:0",
         },
@@ -8670,32 +8637,16 @@ exports[`golden battles > golden #3: an exact-tie draw — mirrored knight walls
       "type": "UnitAttacked",
     },
     {
-      "type": "GuardEnded",
-      "unit": "A:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "A:4",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "B:3",
-    },
-    {
-      "type": "GuardEnded",
-      "unit": "B:4",
-    },
-    {
       "engagement": 1,
       "hp": {
-        "A:0": 108,
+        "A:0": 92,
         "A:1": 108,
-        "A:2": 108,
+        "A:2": 92,
         "A:3": 140,
         "A:4": 140,
-        "B:0": 108,
+        "B:0": 92,
         "B:1": 108,
-        "B:2": 108,
+        "B:2": 92,
         "B:3": 140,
         "B:4": 140,
       },
@@ -8703,8 +8654,8 @@ exports[`golden battles > golden #3: an exact-tie draw — mirrored knight walls
     },
     {
       "hpPct": {
-        "A": 86,
-        "B": 86,
+        "A": 81,
+        "B": 81,
       },
       "type": "BattleEnded",
       "winner": "draw",

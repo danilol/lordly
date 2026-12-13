@@ -116,7 +116,7 @@ describe('the BattleStarted roster contract RevealScene renders off (story 5.8 A
     // leader dies are the cross-check: the fallen unit's id must be the same
     // `${side}:${index}` the scenes derive their crowns from.
     const seen = { A: 0, B: 0 };
-    for (const seed of Array.from({ length: 30 }, (_, i) => i + 1)) {
+    for (const seed of Array.from({ length: 90 }, (_, i) => i + 1)) {
       const setup = committedSmalls(seed);
       for (const e of resolveBattle(setup).events) {
         if (e.type !== 'LeaderFell') continue;
@@ -124,8 +124,10 @@ describe('the BattleStarted roster contract RevealScene renders off (story 5.8 A
         expect(e.unit, `seed ${seed}, side ${e.side}`).toBe(`${e.side}:${setup.leaders[e.side]}`);
       }
     }
-    // Fixture guards (probed 2026-08-01: seeds 9/21/22/26 fell B's leader,
-    // seed 28 fell A's — re-probe if the balance data shifts these): the sweep
+    // Fixture guards (re-probed 2026-12-11 for story 5.11: in seeds 1–90 only
+    // 72/82 fell B's leader — lane-first ranged now screens the AI's back-line
+    // crown — while A's falls on many, first at seed 5; the sweep widened
+    // 30 → 90 to keep both sides covered. Re-probe if balance shifts these): the sweep
     // must exercise BOTH sides, or a side-mirrored leader bug hides. A's crown
     // is index 3 in the fixture, so `A:3` here also proves the non-default
     // index survives the whole commit→resolve pipeline.

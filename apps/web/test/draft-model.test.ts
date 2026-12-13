@@ -173,6 +173,9 @@ describe('per-row move labels (story 4.7, FR32/FR33)', () => {
   it('names Guard by tier and Title-Cases every other move', () => {
     expect(moveLabel('guard-full')).toBe('Guard (full)');
     expect(moveLabel('guard-half')).toBe('Guard (half)');
+    // Story 5.11 (AC4): with a class, a Guard row also says it attacks when nobody is behind it.
+    expect(moveLabel('guard-full', 'phalanx')).toBe('Guard (full) / Attack');
+    expect(moveLabel('guard-half', 'knight')).toBe('Guard (half) / Attack');
     expect(moveLabel('slash')).toBe('Slash');
     expect(moveLabel('bash')).toBe('Bash');
     expect(moveLabel('arrow')).toBe('Arrow');

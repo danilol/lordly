@@ -88,25 +88,34 @@ const POISON_DUEL = {
 
 describe('LeaderFell emission (FR35, story 4.5)', () => {
   it('a leader killed in COMBAT emits LeaderFell exactly once, right after its UnitDied', () => {
-    // 5 knights vs 5 mages: since story 5.4 the battery's bolts snipe A's MID
-    // pair (ranged targeting: rearmost row), and A:4 (mid-right, the facing-
-    // column pick for three of the five casters) dies on pass 2 — draw-free
-    // arithmetic, so it holds on every seed. Crown A:4 and its death fires
-    // LeaderFell(A). B's leader (a back mage) is never touched.
-    const log = resolveBattle(setup(KNIGHT_WALL_VS_MAGE_BATTERY, { leaders: { A: 4, B: 0 } }));
-    expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'A', unit: 'A:4' }]);
+    // 5 knights vs 5 mages. Story 5.11 INVERTED which side loses its leader here,
+    // and the reason is the mechanic under test elsewhere: with ranged confined to
+    // column lanes, the battery can no longer focus A's mid pair — every bolt goes
+    // into the frontmost knight of its own lane, so A's mid-right A:4 is SCREENED
+    // by A:2 and now survives the battle. No A unit dies at all. What does die is
+    // B:4, cut down by the knights, so the crown moves there and the assertion
+    // becomes LeaderFell(B). The property — exactly one LeaderFell, emitted
+    // immediately after the death — is untouched.
+    const log = resolveBattle(setup(KNIGHT_WALL_VS_MAGE_BATTERY, { leaders: { A: 0, B: 4 } }));
+    expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'B', unit: 'B:4' }]);
     const idx = log.events.findIndex((e) => e.type === 'LeaderFell');
-    expect(log.events[idx - 1]).toEqual({ type: 'UnitDied', unit: 'A:4' }); // rides immediately after the death
+    expect(log.events[idx - 1]).toEqual({ type: 'UnitDied', unit: 'B:4' }); // rides immediately after the death
   });
 
   it('a leader killed by POISON emits LeaderFell, right after the fatal PoisonTicked→UnitDied pair', () => {
-    // In the POISON_DUEL (wipeout), B:3 falls to a compounding poison tick at an
-    // engagement end. Designate B:3 as B's leader and the tick death carries the
-    // sober-package beat exactly like a combat death does.
-    const log = resolveBattle(setup(POISON_DUEL, { seed: 2, mode: 'wipeout', leaders: { A: 0, B: 3 } }));
-    expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'B', unit: 'B:3' }]);
+    // In the POISON_DUEL (wipeout) the tick death moved sides at story 5.11:
+    // lane-bound arrows change who gets whittled, and the unit that now dies to a
+    // compounding tick rather than a blow is A:2 (A's witch). Crown it, and crown
+    // B's witch B:0 (which survives) so exactly one LeaderFell can fire. Note the
+    // crown itself is load-bearing on the outcome — the sober package changes the
+    // arithmetic from the moment a leader falls — so this pairing was probed, not
+    // assumed. The property is unchanged: a tick death carries the sober-package
+    // beat exactly like a combat death, and the assertions below still pin the
+    // PoisonTicked→UnitDied→LeaderFell ordering.
+    const log = resolveBattle(setup(POISON_DUEL, { seed: 2, mode: 'wipeout', leaders: { A: 2, B: 0 } }));
+    expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'A', unit: 'A:2' }]);
     const idx = log.events.findIndex((e) => e.type === 'LeaderFell');
-    expect(log.events[idx - 1]).toEqual({ type: 'UnitDied', unit: 'B:3' });
+    expect(log.events[idx - 1]).toEqual({ type: 'UnitDied', unit: 'A:2' });
     expect(log.events[idx - 2]?.type).toBe('PoisonTicked'); // the death came from the tick, not combat
   });
 
@@ -274,8 +283,15 @@ describe("the enemy's Attack Leader falls back to Autonomous once our leader is 
       A: [
         { row: 'back', col: 'center' },
         { row: 'back', col: 'right' },
-        { row: 'front', col: 'right' },
+        // Story 5.11: the hunted leader A:2 moved front-RIGHT → front-CENTRE
+        // (A:3 takes the vacated cell). Under column sectors, B's ranged units —
+        // the archer and mage, both in B's own column 2 — see enemy columns {0,1}
+        // ONLY. A:2 at column 2 was therefore OUT OF SECTOR, so `leader` silently
+        // degraded to Autonomous for every hunter and the hunt this test exists to
+        // observe could not happen at all (probed: no seed in 1..400 produced a
+        // divergence AND a death). Column 1 is in sector, so the hunt is real again.
         { row: 'front', col: 'center' },
+        { row: 'front', col: 'right' },
         { row: 'back', col: 'left' },
       ],
       B: [
@@ -287,7 +303,7 @@ describe("the enemy's Attack Leader falls back to Autonomous once our leader is 
       ],
     },
   } satisfies Pick<MatchSetup, 'armies' | 'placements'>;
-  const SEED = 1893698480;
+  const SEED = 1; // re-probed for story 5.11's board (was 1893698480)
 
   it('B hunts A:2 while it lives, then keeps attacking (never idle-stalls) after A:2 dies', () => {
     const hunting = resolveBattle(setup(HUNT, { seed: SEED, tactics: { A: 'autonomous', B: 'leader' }, leaders: { A: 2, B: 0 } }));

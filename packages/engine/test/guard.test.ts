@@ -116,15 +116,21 @@ describe('Full Guard (Phalanx) shields itself AND the ally directly behind it �
         },
         placements: {
           A: [
-            // The Phalanx guards from the FRONT; A's rearmost row is mid, so
-            // every enemy bolt (ranged: rearmost first) lands on the mid
-            // knights and the charge survives to the natural end. (Putting
-            // the Phalanx itself rearmost would get it bolted to death — a
-            // dead unit's charge expires SILENTLY, which is not this test.)
+            // The Phalanx guards from FRONT-CENTER with a knight at MID-CENTER
+            // directly behind it. Story 5.11 re-derived this fixture twice over:
+            // (a) the ally behind is now REQUIRED for the guard to raise at all
+            // (AC4 — mid-center used to be empty here, which would make the
+            // Phalanx attack instead), and (b) the old comment justified the
+            // layout by "ranged: rearmost first", which 5.11 replaced — enemy
+            // bolts now take the frontmost unit of their facing lane
+            // (E5-D20a). That is harmless for this test:
+            // the charge is consumed only by a PHYSICAL single-target hit, and
+            // bolts are magic, so the assertion below ("magic never consumed
+            // it") is exactly what still holds.
             { row: 'front', col: 'center' },
             { row: 'front', col: 'left' },
             { row: 'front', col: 'right' },
-            { row: 'mid', col: 'left' },
+            { row: 'mid', col: 'center' },
             { row: 'mid', col: 'right' },
           ],
           B: [
@@ -150,9 +156,13 @@ describe('Full Guard (Phalanx) shields itself AND the ally directly behind it �
 describe('Half Guard (Knight) halves a landed hit, re-clamped to minDamage — and is a ONE-SHOT (the next hit that same engagement is unshielded)', () => {
   // A:0 = Knight mid-center (guard-half, 1 action — no re-arm this engagement).
   // B fields five clerics under 'leader' (staff fallback bonks A:0 directly,
-  // clamped to 1 pre-guard) — seed 2 lands two consecutive staff pokes on A:0
-  // in the SAME pass: the first is guarded (re-clamped to 1), the second is
-  // NOT (the charge is already spent).
+  // clamped to 1 pre-guard) — two staff pokes land on A:0 in the SAME pass: the
+  // first is guarded (re-clamped to 1), the second is NOT (charge already spent).
+  //
+  // Story 5.11: A:4 sits at BACK-CENTER, directly behind A:0. That placement is
+  // now LOAD-BEARING, not incidental — a Guard row with no living ally behind it
+  // falls through to an attack (AC4), so without someone at back-center this
+  // Knight would never raise a charge and the whole block would test nothing.
   const HALF_GUARD_OWN_CELL = {
     armies: {
       A: [
@@ -170,7 +180,7 @@ describe('Half Guard (Knight) halves a landed hit, re-clamped to minDamage — a
         { row: 'front', col: 'center' },
         { row: 'front', col: 'left' },
         { row: 'front', col: 'right' },
-        { row: 'mid', col: 'left' },
+        { row: 'back', col: 'center' }, // behind A:0 — required for it to guard at all (5.11 AC4)
       ],
       B: [
         { row: 'back', col: 'center' },
@@ -182,7 +192,16 @@ describe('Half Guard (Knight) halves a landed hit, re-clamped to minDamage — a
     },
   } satisfies Pick<MatchSetup, 'armies' | 'placements'>;
 
-  const log = resolveBattle(setup(HALF_GUARD_OWN_CELL, { seed: 2, tactics: { A: 'autonomous', B: 'leader' }, leaders: { A: 0, B: 0 } }));
+  // Seed re-picked 2 → 15 by story 5.11. The targeting change alters which cells
+  // the clerics poke, which shifts every downstream A3/A4 draw, so seed 2 no
+  // longer produces the shape BOTH tests below need. 15 was found by scanning for
+  // the full conjunction rather than by relaxing either assertion: a guarded hit
+  // that is a plain `hit` clamped to minDamage, then `GuardEnded`, then a second
+  // hit on the same cell that is UNSHIELDED (no `redirectedFrom`) and also a
+  // plain 1-damage `hit`. (Seed 13 satisfied the one-shot half but landed the
+  // guarded hit as a `crit`, which would have meant weakening the outcome
+  // assertion — not done.)
+  const log = resolveBattle(setup(HALF_GUARD_OWN_CELL, { seed: 15, tactics: { A: 'autonomous', B: 'leader' }, leaders: { A: 0, B: 0 } }));
 
   it('shields its OWN cell (guardian === target) — a pre-guard 1-damage staff bonk re-clamps to minDamage (1), not 0', () => {
     const guardedHit = log.events.find((e) => e.type === 'UnitAttacked' && e.redirectedFrom === 'A:0');
@@ -283,5 +302,143 @@ describe('Guard shield replay invariant holds across ARBITRARY battles (matchSet
     expect(sawFull, 'no Full Guard block observed across the whole matchSetupArb property run').toBe(true);
     expect(sawHalf, 'no Half Guard block observed across the whole matchSetupArb property run').toBe(true);
     expect(sawAllyBehind, 'no ally-behind Guard block observed (only own-cell) across the whole matchSetupArb property run').toBe(true);
+  });
+});
+
+/**
+ * Story 5.11 (AC4) — a Guard row with NOBODY BEHIND IT attacks instead.
+ *
+ * The defect Danilo reported: guarding is *strictly dominated* when there is no
+ * ally to shield. A lone Phalanx spends every action raising a one-shot charge,
+ * emits no `UnitAttacked` ever, deals zero damage, and loses on the FR18
+ * HP-fraction judgement — "it's super weak to guard no one until you die."
+ *
+ * The rule: when a `guard-full`/`guard-half` row has no LIVING same-side ally
+ * directly behind it (row + 1, same column), the unit performs its class's
+ * attack instead (`attackMoveOf` → the class's back-row move, guaranteed to be a
+ * real attack by the E5-D12a back-row-Guard data invariant). A guard still
+ * shields ITSELF when it does raise, so this is about the wasted-action case, not
+ * about self-protection.
+ *
+ * The lone-survivor case Danilo described is the SAME branch: the last unit alive
+ * has nothing behind it by definition. The "switches MID-BATTLE" test below
+ * covers it — the ally behind dies mid-battle and the Phalanx switches to attacking.
+ */
+describe('a Guard row with no living ally behind it ATTACKS instead (story 5.11, AC4)', () => {
+  // A:0 = Phalanx front-CENTER (guard-full). Mid-center is deliberately EMPTY,
+  // so nothing is behind it; the rest of A fills other cells. B is five clerics
+  // (staff pokes only, min-damage) so nothing on A dies and the picture is static.
+  const NOBODY_BEHIND = {
+    armies: {
+      A: [
+        u('phalanx', 'fire', 'Bram'),
+        u('knight', 'wind', 'Cedric'),
+        u('knight', 'earth', 'Doran'),
+        u('mercenary', 'fire', 'Edmund'),
+        u('mercenary', 'water', 'Fulk'),
+      ],
+      B: [u('cleric', 'earth', 'Falk'), u('cleric', 'fire', 'Gorm'), u('cleric', 'water', 'Hask'), u('cleric', 'wind', 'Ivo'), u('cleric', 'earth', 'Jarek')],
+    },
+    placements: {
+      A: [
+        { row: 'front', col: 'center' }, // A:0 phalanx — mid/center stays EMPTY
+        { row: 'front', col: 'left' },
+        { row: 'front', col: 'right' },
+        { row: 'mid', col: 'left' },
+        { row: 'mid', col: 'right' },
+      ],
+      B: [
+        { row: 'back', col: 'center' },
+        { row: 'back', col: 'left' },
+        { row: 'back', col: 'right' },
+        { row: 'mid', col: 'left' },
+        { row: 'mid', col: 'right' },
+      ],
+    },
+  } satisfies Pick<MatchSetup, 'armies' | 'placements'>;
+
+  const log = resolveBattle(setup(NOBODY_BEHIND, { seed: 3 }));
+
+  it('raises NO guard — the wasted-action loop is gone', () => {
+    expect(log.events.filter((e) => e.type === 'GuardRaised' && e.unit === 'A:0')).toEqual([]);
+  });
+
+  it('attacks with its class back-row move instead (Phalanx → bash)', () => {
+    const attacks = log.events.filter((e) => e.type === 'UnitAttacked' && e.source === 'A:0');
+    expect(attacks.length).toBeGreaterThan(0);
+    for (const a of attacks) expect(a.type === 'UnitAttacked' && a.kind).toBe('bash');
+  });
+
+  it('an ENEMY in the mirrored "behind" cell does not count — only a same-side ally does', () => {
+    // Both sides use owner-local coordinates, so B's mid-centre has the same
+    // (rowIndex 1, colIndex 1) as the empty cell behind A:0. Moving a B cleric
+    // there must change nothing: A:0 still has no ALLY behind it and still bashes.
+    const enemyMirrored = {
+      ...NOBODY_BEHIND,
+      placements: { ...NOBODY_BEHIND.placements, B: [{ row: 'mid', col: 'center' }, ...NOBODY_BEHIND.placements.B.slice(1)] },
+    } as Pick<MatchSetup, 'armies' | 'placements'>;
+    const mirrored = resolveBattle(setup(enemyMirrored, { seed: 3 }));
+    expect(mirrored.events.some((e) => e.type === 'GuardRaised' && e.unit === 'A:0')).toBe(false);
+    expect(mirrored.events.some((e) => e.type === 'UnitAttacked' && e.source === 'A:0')).toBe(true);
+  });
+
+  it('the guard row still raises when an ally IS behind it (the rule is conditional, not a removal)', () => {
+    // Same Phalanx, one unit moved into mid/center so something is behind it.
+    const allyBehind = {
+      ...NOBODY_BEHIND,
+      placements: { ...NOBODY_BEHIND.placements, A: [{ row: 'front', col: 'center' }, { row: 'mid', col: 'center' }, ...NOBODY_BEHIND.placements.A.slice(2)] },
+    } as Pick<MatchSetup, 'armies' | 'placements'>;
+    const guarded = resolveBattle(setup(allyBehind, { seed: 3 }));
+    expect(guarded.events.filter((e) => e.type === 'GuardRaised' && e.unit === 'A:0').length).toBeGreaterThan(0);
+    expect(guarded.events.filter((e) => e.type === 'UnitAttacked' && e.source === 'A:0')).toEqual([]);
+  });
+
+  it('switches MID-BATTLE: guards while the ally behind lives, bashes once it dies (the lone-survivor case)', () => {
+    // A:0 Phalanx front-center with a Knight (A:1, 140 hp — A's lowest) behind
+    // it. B runs `weakest`, so its two mages bolt A:1 through the screen, and
+    // magic passes straight through the shield. Wipeout gives the switch room:
+    // on seed 1 the Phalanx guards in engagement 1, the Knight falls in
+    // engagement 2, and the Phalanx bashes later in that same engagement.
+    const DYING_ALLY = {
+      armies: {
+        A: [
+          u('phalanx', 'fire', 'Bram'),
+          u('knight', 'wind', 'Cedric'),
+          u('phalanx', 'earth', 'Hald'),
+          u('phalanx', 'water', 'Orm'),
+          u('phalanx', 'wind', 'Tove'),
+        ],
+        B: [u('mage', 'fire', 'Aldous'), u('mage', 'fire', 'Osric'), u('cleric', 'earth', 'Ivo'), u('cleric', 'earth', 'Jarek'), u('cleric', 'earth', 'Lenn')],
+      },
+      placements: {
+        A: [
+          { row: 'front', col: 'center' }, // A:0 the guard
+          { row: 'mid', col: 'center' }, // A:1 the ally behind it
+          { row: 'front', col: 'left' },
+          { row: 'front', col: 'right' },
+          { row: 'mid', col: 'left' },
+        ],
+        B: [
+          { row: 'back', col: 'left' },
+          { row: 'back', col: 'right' },
+          { row: 'back', col: 'center' },
+          { row: 'mid', col: 'left' },
+          { row: 'mid', col: 'right' },
+        ],
+      },
+    } satisfies Pick<MatchSetup, 'armies' | 'placements'>;
+    const events = resolveBattle(setup(DYING_ALLY, { seed: 1, mode: 'wipeout', tactics: { A: 'autonomous', B: 'weakest' }, leaders: { A: 0, B: 2 } })).events;
+    const death = events.findIndex((e) => e.type === 'UnitDied' && e.unit === 'A:1');
+    expect(death, 'the ally behind must die mid-battle — re-probe the fixture').toBeGreaterThan(0);
+    const before = events.slice(0, death);
+    const after = events.slice(death);
+    // Before the death: it guards and never attacks.
+    expect(before.some((e) => e.type === 'GuardRaised' && e.unit === 'A:0')).toBe(true);
+    expect(before.some((e) => e.type === 'UnitAttacked' && e.source === 'A:0')).toBe(false);
+    // After it: it never guards again, and every action is a bash.
+    expect(after.some((e) => e.type === 'GuardRaised' && e.unit === 'A:0')).toBe(false);
+    const bashes = after.filter((e) => e.type === 'UnitAttacked' && e.source === 'A:0');
+    expect(bashes.length).toBeGreaterThan(0);
+    for (const b of bashes) expect(b.type === 'UnitAttacked' && b.kind).toBe('bash');
   });
 });

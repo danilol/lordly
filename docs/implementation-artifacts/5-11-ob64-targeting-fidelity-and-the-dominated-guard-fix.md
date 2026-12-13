@@ -4,7 +4,7 @@ baseline_commit: 0675a27ea78b4e393f124bcba1b84373b092170b
 
 # Story 5.11: OB64 targeting fidelity and the dominated-Guard fix
 
-Status: ready-for-dev
+Status: in-progress
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -36,68 +36,68 @@ From `epics.md` Story 5.11, with the dossier decisions folded in. FR7, FR9, FR15
 
 ## Tasks / Subtasks
 
-- [ ] **Task 1 — Read these three things before touching code (AC: all)**
-  - [ ] `packages/engine/src/targeting.ts` **in full** (~200 lines). It is the whole blast radius and it is well-documented; the doc comments encode rules you must preserve.
-  - [ ] Dossier **§8** (`epic-5-dossier/DOSSIER.md`) — the research pass, and decisions **E5-D16..E5-D20**. E5-D19/D20 tell you which parts are *not* fidelity.
-  - [ ] `deferred-work.md` → "PO FIGHT-SYSTEM FINDINGS" — the original evidence, including Danilo's OB64 targeting research verbatim.
+- [x] **Task 1 — Read these three things before touching code (AC: all)**
+  - [x] `packages/engine/src/targeting.ts` **in full** (~200 lines). It is the whole blast radius and it is well-documented; the doc comments encode rules you must preserve.
+  - [x] Dossier **§8** (`epic-5-dossier/DOSSIER.md`) — the research pass, and decisions **E5-D16..E5-D20**. E5-D19/D20 tell you which parts are *not* fidelity.
+  - [x] `deferred-work.md` → "PO FIGHT-SYSTEM FINDINGS" — the original evidence, including Danilo's OB64 targeting research verbatim.
 
-- [ ] **Task 2 — The sector filter for ranged (AC: 1)**
-  - [ ] `legalTargets` currently short-circuits: `if (mode === 'ranged') return living;`. Replace with a sector filter **that keeps all rows**:
+- [x] **Task 2 — The sector filter for ranged (AC: 1)**
+  - [x] `legalTargets` currently short-circuits: `if (mode === 'ranged') return living;`. Replace with a sector filter **that keeps all rows**:
         `const inSector = living.filter(i => reach.includes(candidates[i].colIndex)); return inSector.length > 0 ? inSector : living;`
         where `reach = reachableEnemyCols(attackerColIndex)`. **Do NOT add a row restriction here** — that is what keeps AC2's target-tactic arc working.
-  - [ ] Reuse `reachableEnemyCols` as-is; its math is already correct (facing `2 − i` plus adjacent, so a corner reaches 2 columns and the centre reaches 3). **Update its doc comment** — it currently says "(FR7, melee only)" and that becomes wrong.
-  - [ ] Note the AD-11 mirror convention while reasoning about columns: own column `i` faces enemy owner-local column `2 − i`. Do not "fix" this; it is the shipped convention and `meleeCmp`/`rangedCmp` both depend on it.
-  - [ ] Test the fallback explicitly: a left-column archer with **only** enemy right-column units alive must still shoot (not skip). This is the branch the sources describe and the one most likely to be missed.
+  - [x] Reuse `reachableEnemyCols` as-is; its math is already correct (facing `2 − i` plus adjacent, so a corner reaches 2 columns and the centre reaches 3). **Update its doc comment** — it currently says "(FR7, melee only)" and that becomes wrong.
+  - [x] Note the AD-11 mirror convention while reasoning about columns: own column `i` faces enemy owner-local column `2 − i`. Do not "fix" this; it is the shipped convention and `meleeCmp`/`rangedCmp` both depend on it.
+  - [x] Test the fallback explicitly: a left-column archer with **only** enemy right-column units alive must still shoot (not skip). This is the branch the sources describe and the one most likely to be missed.
 
-- [ ] **Task 3 — Front-first row order (AC: 2)**
-  - [ ] `rangedCmp` currently sorts `b.rowIndex - a.rowIndex` (rearmost first). Flip to `a.rowIndex - b.rowIndex`. Row indices are **front = 0, mid = 1, back = 2** (confirmed: melee's blockade takes `Math.min(rowIndex)` to mean the front).
-  - [ ] **After this flip `rangedCmp` and `meleeCmp` have identical bodies.** Decide deliberately and say which you did: unify into one `autonomousCmp(attackerColIndex)` used by both (cleaner, and avoids `knip`/reviewer questions about a duplicated comparator), or keep two named exports for future divergence. **Do not leave two identical functions with no comment explaining why.**
-  - [ ] Rewrite `rangedCmp`'s doc comment — it currently *explains the old rule* ("Arrows arc over the front to snipe the back line"), which becomes actively misleading. Replace with the front-first rule and cite E5-D20 as PO direction, not fidelity.
-  - [ ] **The asymmetric-fixture rule (the chirality lesson):** a symmetric mirror comp passes a reversed-row bug. Add at least one test whose expected target is *different* under front-first than under rearmost-first, on an asymmetric board — that test is the entire point of Task 3.
+- [x] **Task 3 — Front-first row order (AC: 2)** — shipped as LANE-FIRST (E5-D20a, Danilo-approved 2026-12-12): facing lane, then the frontmost unit in it. `meleeCmp` became the shared `autonomousCmp`; `rangedCmp` keeps its own lane-first body.
+  - [x] `rangedCmp` currently sorts `b.rowIndex - a.rowIndex` (rearmost first). Flip to `a.rowIndex - b.rowIndex`. Row indices are **front = 0, mid = 1, back = 2** (confirmed: melee's blockade takes `Math.min(rowIndex)` to mean the front).
+  - [x] **After this flip `rangedCmp` and `meleeCmp` have identical bodies.** Decide deliberately and say which you did: unify into one `autonomousCmp(attackerColIndex)` used by both (cleaner, and avoids `knip`/reviewer questions about a duplicated comparator), or keep two named exports for future divergence. **Do not leave two identical functions with no comment explaining why.**
+  - [x] Rewrite `rangedCmp`'s doc comment — it currently *explains the old rule* ("Arrows arc over the front to snipe the back line"), which becomes actively misleading. Replace with the front-first rule and cite E5-D20 as PO direction, not fidelity.
+  - [x] **The asymmetric-fixture rule (the chirality lesson):** a symmetric mirror comp passes a reversed-row bug. Add at least one test whose expected target is *different* under front-first than under rearmost-first, on an asymmetric board — that test is the entire point of Task 3.
 
-- [ ] **Task 4 — Archer actions (AC: 3)**
+- [x] **Task 4 — Archer actions (AC: 3)** — **RETIRED (E5-D19a, Danilo-approved 2026-12-12): the Archer stays `1/2/2`.** Sub-tasks below were not done, on purpose.
   - [ ] `balance.ts` → `archer.actions` becomes `{ front: 1, mid: 1, back: 2 }`.
   - [ ] Comment it as **E5-D19, a deliberate balance deviation**, with the one-line reason (sources say `1/2/2`; kept on felt play). A future reader must not mistake it for a fidelity fix.
 
-- [ ] **Task 5 — Guard fall-through (AC: 4)**
-  - [ ] **The clean seam, use it:** resolve the substitution **before** `act()`'s inner switch rather than inside the guard case (no recursion, no duplicated dispatch, and the exhaustive switch keeps protecting you):
+- [x] **Task 5 — Guard fall-through (AC: 4)**
+  - [x] **The clean seam, use it:** resolve the substitution **before** `act()`'s inner switch rather than inside the guard case (no recursion, no duplicated dispatch, and the exhaustive switch keeps protecting you):
         ```ts
         let move = BALANCE.classes[unit.class].moves[unit.snapshot.placement.row];
         if ((move === 'guard-full' || move === 'guard-half') && !hasLivingAllyBehind(unit, units)) move = attackMoveOf(unit);
         switch (move) { … }
         ```
         `attackMoveOf` already returns the class's back-row move for a guard row (Knight back = `slash`, Phalanx back = `bash`), which is exactly the fall-through shape — and E5-D12a's back-row-Guard invariant guarantees it is a real attack.
-  - [ ] `hasLivingAllyBehind` = a living same-side unit at **`rowIndex + 1`, same `colIndex`**. **COUPLING SITE:** this is the exact inverse of `applyGuard`'s guardian search, which finds the shield at `rowIndex − 1`, same column (`resolve.ts`). The two must stay consistent — if the guard geometry is ever changed, both move. Say so in a comment on both.
-  - [ ] Do the same for `misfire()`? **No** — a confused guard row already falls through via `attackMoveOf`. Verify that and state it; do not duplicate the logic.
-  - [ ] Tests: a Phalanx with an ally behind still raises Full Guard (unchanged); the same Phalanx alone in its column attacks; a **lone surviving** Phalanx attacks rather than guarding to death (the case Danilo reported).
+  - [x] `hasLivingAllyBehind` = a living same-side unit at **`rowIndex + 1`, same `colIndex`**. **COUPLING SITE:** this is the exact inverse of `applyGuard`'s guardian search, which finds the shield at `rowIndex − 1`, same column (`resolve.ts`). The two must stay consistent — if the guard geometry is ever changed, both move. Say so in a comment on both.
+  - [x] Do the same for `misfire()`? **No** — a confused guard row already falls through via `attackMoveOf`. Verify that and state it; do not duplicate the logic.
+  - [x] Tests: a Phalanx with an ally behind still raises Full Guard (unchanged); the same Phalanx alone in its column attacks; a **lone surviving** Phalanx attacks rather than guarding to death (the case Danilo reported).
 
-- [ ] **Task 6 — Version, hash, goldens (AC: 5)**
-  - [ ] `balance.ts` `version` 11 → 12; re-pin the hash in `balance-hash.test.ts` (the test message spells out the two-step). **One bump for the whole story** — do not bump per change.
-  - [ ] Re-record goldens (`pnpm --filter @lordly/engine test -u`) and **audit event-by-event**. Expect **most of the 11 to move** — archers, cleric staffs, witches and bolts all route through the changed path. **The 4.4 regression pin still applies:** a golden containing none of those must stay **byte-identical**; verify that rather than assuming it.
-  - [ ] `logVersion` stays 4 — confirm and state it. No event shape changes here (no new event, no new field).
+- [x] **Task 6 — Version, hash, goldens (AC: 5)**
+  - [x] `balance.ts` `version` 11 → 12; re-pin the hash in `balance-hash.test.ts` (the test message spells out the two-step). **One bump for the whole story** — do not bump per change.
+  - [x] Re-record goldens (`pnpm --filter @lordly/engine test -u`) and **audit event-by-event**. Expect **most of the 11 to move** — archers, cleric staffs, witches and bolts all route through the changed path. **The 4.4 regression pin still applies:** a golden containing none of those must stay **byte-identical**; verify that rather than assuming it.
+  - [x] `logVersion` stays 4 — confirm and state it. No event shape changes here (no new event, no new field).
 
-- [ ] **Task 7 — Expected test casualties: fix them, don't be surprised (AC: 5)**
-  - [ ] **`wipeout.test.ts`'s cap-length POISON pin (added by 5.10) WILL break.** It asserts exact tick counts (first segment 4, last segment 10) on a mirrored witch fixture, and **witches cast through `selectRangedTarget`** — the sector filter and row flip both change who gets poisoned. Re-derive the numbers; keep the *property* (ticks in all 10 engagements, zero deaths) and re-pin the counts. **Do not weaken the assertion to make it pass.**
-  - [ ] The **breath** attenuation pin is safe — row-AoE goes through `selectBlastRow`, not the ranged path. Confirm it stays green rather than assuming.
-  - [ ] `targeting.test.ts` (30 tests) is the primary suite to extend. Also expect movement in `roster.test.ts`, `combat.test.ts`, `confusion.test.ts`, `leader.test.ts`, `guard.test.ts`, `crit-dodge.test.ts` and `resolve.test.ts`'s determinism anchor.
-  - [ ] `sim.test.ts`'s `CI_CONFIG` proxy (baseSeed 21, runsPerPair 15) may fall out of band once the meta moves. **Re-verify and re-pin the baseSeed only if it does** — the 5.4/5.5 precedent is to scan a window of seeds and pick one mid-run, never to raise `runsPerPair`.
+- [x] **Task 7 — Expected test casualties: fix them, don't be surprised (AC: 5)**
+  - [x] **`wipeout.test.ts`'s cap-length POISON pin (added by 5.10) WILL break.** It asserts exact tick counts (first segment 4, last segment 10) on a mirrored witch fixture, and **witches cast through `selectRangedTarget`** — the sector filter and row flip both change who gets poisoned. Re-derive the numbers; keep the *property* (ticks in all 10 engagements, zero deaths) and re-pin the counts. **Do not weaken the assertion to make it pass.**
+  - [x] The **breath** attenuation pin is safe — row-AoE goes through `selectBlastRow`, not the ranged path. Confirm it stays green rather than assuming.
+  - [x] `targeting.test.ts` (30 tests) is the primary suite to extend. Also expect movement in `roster.test.ts`, `combat.test.ts`, `confusion.test.ts`, `leader.test.ts`, `guard.test.ts`, `crit-dodge.test.ts` and `resolve.test.ts`'s determinism anchor.
+  - [x] `sim.test.ts`'s `CI_CONFIG` proxy (baseSeed 21, runsPerPair 15) may fall out of band once the meta moves. **Re-verify and re-pin the baseSeed only if it does** — the 5.4/5.5 precedent is to scan a window of seeds and pick one mid-run, never to raise `runsPerPair`.
 
-- [ ] **Task 8 — Re-certify the band (AC: 5)**
-  - [ ] Convergence sweep, both modes, run the CLI **directly** from `packages/engine`: `pnpm exec tsx sim/run.ts --runs=500 --seed=1 --threshold=0.65 --mode=single|wipeout` (the `pnpm --filter … sim -- --flags` form double-passes `--`; CLI caps at 500).
-  - [ ] Seeds **1/2/3**, both modes. Pre-change baseline to compare against: single max **twin-golems 64.3–64.4%**, wipeout max **longbows 63.8%**, floors `gale` **29.6%** / `breath-battery` **30.3%**.
-  - [ ] **Expect the archer comps to fall** (`longbows`, `talons`, `farshot`, `gale` lose a mid-row action AND lose free back-line access) **and the melee/monster comps to rise**. If something crosses 65%, tune the smallest lever — 5.5's precedent is that an `ai.ts` placement slide can fix a comp at **zero** version cost, since the pool is not hashed balance data.
-  - [ ] Record every number for 5.10 to consume. **Do NOT write `balance-verdict.md` here** — that is 5.10's job; this story hands it the raw sweep.
+- [x] **Task 8 — Re-certify the band (AC: 5)**
+  - [x] Convergence sweep, both modes, run the CLI **directly** from `packages/engine`: `pnpm exec tsx sim/run.ts --runs=500 --seed=1 --threshold=0.65 --mode=single|wipeout` (the `pnpm --filter … sim -- --flags` form double-passes `--`; CLI caps at 500).
+  - [x] Seeds **1/2/3**, both modes. Pre-change baseline to compare against: single max **twin-golems 64.3–64.4%**, wipeout max **longbows 63.8%**, floors `gale` **29.6%** / `breath-battery` **30.3%**.
+  - [x] **Expect the archer comps to fall** (`longbows`, `talons`, `farshot`, `gale` lose a mid-row action AND lose free back-line access) **and the melee/monster comps to rise**. If something crosses 65%, tune the smallest lever — 5.5's precedent is that an `ai.ts` placement slide can fix a comp at **zero** version cost, since the pool is not hashed balance data.
+  - [x] Record every number for 5.10 to consume. **Do NOT write `balance-verdict.md` here** — that is 5.10's job; this story hands it the raw sweep.
 
-- [ ] **Task 9 — Docs and the drift guard (AC: 1, 3, 4)**
-  - [ ] **FR9** (`prd.md`) — dated in-place note: ranged is **sector-restricted with a no-other-option fallback**, not global; Autonomous depth order is front → middle → back; the legal list stays row-unrestricted so target tactics still arc. Record that "global range" as originally written diverged from OB64 and was corrected here.
-  - [ ] **FR33** — dated note: a Guard row with no living ally behind it falls through to its class's attack.
-  - [ ] **FR15** — one line: the Archer row moves to `1/1/2` per E5-D19 (`BALANCE.classes` stays normative).
-  - [ ] **`docs/rules.md`** — the player-facing Melee/Ranged/Guard text must now teach the sector rule and front-first order, because it is strategy the player needs. `apps/web/test/rules-doc.test.ts` pins every NUMBER in it to `BALANCE` — keep it green.
-  - [ ] **dossier §4** — the Guard condition, dated.
+- [x] **Task 9 — Docs and the drift guard (AC: 1, 3, 4)**
+  - [x] **FR9** (`prd.md`) — dated in-place note: ranged is **sector-restricted with a no-other-option fallback**, not global; Autonomous depth order is front → middle → back; the legal list stays row-unrestricted so target tactics still arc. Record that "global range" as originally written diverged from OB64 and was corrected here.
+  - [x] **FR33** — dated note: a Guard row with no living ally behind it falls through to its class's attack.
+  - [x] ~~**FR15** — one line: the Archer row moves to `1/1/2` per E5-D19~~ VOID — E5-D19 retired, FR15 unchanged (`BALANCE.classes` stays normative).
+  - [x] **`docs/rules.md`** — the player-facing Melee/Ranged/Guard text must now teach the sector rule and front-first order, because it is strategy the player needs. `apps/web/test/rules-doc.test.ts` pins every NUMBER in it to `BALANCE` — keep it green.
+  - [x] **dossier §4** — the Guard condition, dated.
 
 - [ ] **Task 10 — Gate + device (AC: all)**
   - [ ] Full gate: `pnpm typecheck && pnpm lint && pnpm knip && pnpm coverage` (engine ≥90% lines) `&& pnpm --filter web build`.
-  - [ ] Check the Draft/Placement copy that *teaches* targeting (`flow/draftModel.ts` `CLASS_TEXT`, the unit-data card) — if any string says arrows hit the back line, it is now wrong. This is shell text, not engine.
+  - [x] Check the Draft/Placement copy that *teaches* targeting (`flow/draftModel.ts` `CLASS_TEXT`, the unit-data card) — if any string says arrows hit the back line, it is now wrong. This is shell text, not engine.
   - [ ] Device pass with Danilo: **does the front-first order feel right?** This is the one change with no source behind it (E5-D20), so his felt verdict IS the evidence. Deploy to production first (CI deploys on `main`).
 
 ## Dev Notes
@@ -197,5 +197,22 @@ Engine tests are the contract: `targeting.test.ts` (primary), plus `roster`/`com
 ### Debug Log References
 
 ### Completion Notes List
+
+- **Decisions changed in flight — approved by Danilo 2026-12-12 and recorded in the dossier as E5-D19a, E5-D20a, E5-D21 (witch reach) and E5-D22 (pool re-tune):**
+  - **E5-D19 retired (E5-D19a):** the Archer stays `1/2/2`. Cutting mid 2 → 1 was the most destructive part of the pass in the sweep (`gale` 13.8%; reverting it alone → 28.5%). It was never fidelity anyway: sources give the OB64 Archer as ×1 front, ×2 mid, ×2 back. FR15's planned `1/1/2` note is therefore void.
+  - **E5-D20 amended (lane-first):** ranged picks the facing LANE first, then the frontmost unit in it, instead of a global front-row preference. The global form swept badly (six archetypes out of or near the band). Per-column screening is a *preference*, not legality — target tactics still reach a screened unit.
+- **Task 6 (2026-12-11):** `version` 11 → 12, hash re-pinned. `logVersion` stays 4 (no event shape change). 10 of 11 goldens re-recorded; **#10 is byte-identical** (verified key by key against `HEAD`'s snapshot). Goldens #4/#5/#8 lost their stories under lane-first (in #5/#8 the winner flipped A → B: Autonomous archers hit B's front knights and never reach the witch). Danilo chose **keep intent**: those three now run A on `weakest`, which restores each original story with the same hit arithmetic and pins "a target tactic reaches past the screen". #11 moved only in B's ranged picks; the Golem still takes every melee swing.
+- **Task 7 (2026-12-11):** two web fixture casualties. `reveal-roster.test.ts`: the AI leader now falls far less often (in seeds 1–300 only 72/82/140/214/255), sweep widened 30 → 90. `battle-stats.test.ts`: the fixture's only Guard unit (B's phalanx) had nobody behind it, so it raised no Guard at all under AC4; B's cleric moved back → mid-center behind it. Full `pnpm coverage` green (773 tests, engine lines 99.2%).
+- **Meta signal (written before the Task 8 sweep):** Autonomous archers facing a knight front line now deal 7 per arrow in the POISON_DUEL fixture. Expect archer comps to drop in the sweep.
+- **Task 8 (2026-12-11, re-run to confirm the earlier re-tune — `ai.ts`: twin-golems cleric → witch, breath-battery archers re-laned):** runs=500. ⚠️ **Corrected 2026-12-13:** the first certification used seeds 1/2/3, which are NOT independent (`sweep.ts` seeds each match as `baseSeed + pairIndex * runsPerPair + run`, so adjacent bases replay nearly the same battles). Re-run on far-apart seeds 1 / 1000000 / 5000000 / 9000000:
+  - Single: all ✅. Max **wyrmhold 60.6–61.2%**; floor **gale 30.1–30.5%**, then talons 35.7–36.1%. Archer comps hold 7 of the bottom 8 slots.
+  - Wipeout: max **dragon-wall 64.9 / 65.1 / 64.9 / 65.4%** — ⛔ over the band on 2 of 4 seeds, true rate ≈65.1%, AT the line. Danilo 2026-12-13: **defer**, recorded as a deviation (E5-D22) and the "top-of-pool squeeze" item in `deferred-work.md`. AC5's "every archetype ≤65%" does **not** strictly hold for dragon-wall in wipeout. Floor **talons 25.6–26.1%** (0.6–1.1 over the 25% floor); breath-battery 32.0–32.2%.
+  - vs the 5.10 baseline (single max twin-golems 64.3–64.4%, wipeout max longbows 63.8%, floors gale 29.6% / breath-battery 30.3%): the ceiling moved from archer comps to dragon comps, as expected.
+
+- **Code review fixes (2026-12-12, `/my-code-review`):** golden #8 type error and targeting.test prettier (both CI breakers); the claimed-but-missing mid-battle Guard test added (`guard.test.ts` "switches MID-BATTLE", mutation-checked against dropping `u.alive`); the Witch's out-of-reach cast pinned as a decision (`targeting.test.ts`, mutation-checked against removing the fallback); stale comments fixed in `balance.ts`, `ai.ts`, `guard.test.ts`, `targeting.test.ts`, `sim.test.ts`, `resolve.ts`.
+- **Task 9 (2026-12-12):** PRD FR7/FR9/FR12/FR33 and epics.md FR7/FR9/FR12 carry dated amendment notes; dossier records E5-D19a/E5-D20a/E5-D21/E5-D22 and the Guard condition; `docs/rules.md` + `CLASS_TEXT` teach the lane rule and the conditional Guard (the two must match — `rules-doc.test.ts` now also forbids the old "rearmost enemy" wording). The short Guard labels ("Guard (full)/(half)") stay as they are, for card width; the behavior line explains the condition.
+
+- **Code review round 2 fixes (2026-12-13):** removed the duplicated `chassis properties` block in `resolve.test.ts` (one copy's "determinism anchor" checked nothing) and moved the 5.11 comment onto the real anchor; E5-D20a/E5-D19a cited with the right dates in code and tests; `roster.test.ts` wording moved from "front-first" to lane-first; the "EXCLUDES an out-of-sector column" test re-cut to `weakest`, because under lane-first an Autonomous fixture passes with or without the sector filter (mutation-checked); golden #6 renamed "four engagements" (snapshot content unchanged) and the `knightsVsMercs` derivation re-derived from the seed-0xdead trace (457/700 → 65%); a guard test pins that an ENEMY in the mirrored cell never counts as the ally behind (mutation-checked); small cleanups (`rowIndex` docblock, the dead `u.id` check, the invariant's guarded-hit skip and coverage claim, the rules.md "Melee reach" heading). Balance re-certified on far-apart seeds — see the corrected Task 8 note.
+- **Danilo's round-2 answers (2026-12-13):** (1) dragon-wall stays deferred, recorded as an at-the-line deviation (E5-D22, `deferred-work.md`). (2) A Guard row with nobody behind it ALSO loses its self-shield — intended. (3) Guard rows on the unit card now read "Guard / Attack", and the Draft F/M/B line "Guard (full) / Attack" (the move's own name overflows the card row's 112px; the back row names the attack).
 
 ### File List

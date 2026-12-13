@@ -152,7 +152,7 @@ export interface BalanceData {
  * forgotten (AD-8).
  */
 export const BALANCE: BalanceData = {
-  version: 11, // story 5.5: the monster wave (dossier ROSTER.md) — 10 monsters, `breath`, the `race` field, dragonslayer hunt goes live
+  version: 12, // story 5.11: the OB64 fidelity pass — ranged column SECTOR + lane-first screening (E5-D20a), Guard falls through to an attack with no ally behind (AC4); E5-D19's Archer cut RETIRED (E5-D19a), so no stat row changed
 
   slotBudget: 5,
   engagementCap: 10,
@@ -198,6 +198,16 @@ export const BALANCE: BalanceData = {
       men: 12,
       agi: 22,
       dex: 24,
+      // Story 5.11: stays 1/2/2. E5-D19 proposed 1/1/2 (mid 2 → 1); it was
+      // RETIRED after the 5.11 sweep — E5-D19a, Danilo-approved 2026-12-12. Two reasons, in order of weight:
+      // (1) the sweep showed it was the single most destructive part of the
+      // targeting pass — reverting it alone lifted `gale` from 13.8% back to
+      // 28.5% (its 5.10 baseline was 29.6%) and pulled `twin-golems` down 4.3
+      // points; stacking an action cut onto a lane restriction nerfed the same
+      // class family three ways at once. (2) it was never OB64 fidelity anyway —
+      // sources say the OB64 Archer is "Shoot ×1 front, ×2 mid, ×2 back", which
+      // IS this row. A mid-row archer nerf may still be wanted, but as its own
+      // tuning decision against a settled pool, not inside a targeting change.
       actions: { front: 1, mid: 2, back: 2 },
       moves: { front: 'arrow', mid: 'arrow', back: 'arrow' },
       sizeClass: 'small',

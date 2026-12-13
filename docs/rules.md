@@ -10,24 +10,24 @@ Draft to fill your five slots (duplicates allowed). Each unit also rolls one of 
 
 | Class | Role | HP | Actions (front/mid/back) | Behavior |
 | --- | --- | --- | --- | --- |
-| Knight | Front-line tank | 140 | 2/1/1 | Melee: nearest reachable row. Mid row Guards instead of attacking |
+| Knight | Front-line tank | 140 | 2/1/1 | Melee: nearest reachable row. Mid row Guards the ally behind it, or attacks if none |
 | Mercenary | Neutral sellsword | 110 | 2/1/1 | Melee: nearest reachable enemy row, no class advantage |
-| Archer | Back-row sniper | 90 | 1/2/2 | Ranged: arcs over the front to hit the rearmost enemy row |
-| Wizard | Artillery | 80 | 1/1/2 | Front: a weak staff jab. Mid/back: a Magic Bolt at the rearmost enemy |
+| Archer | Back-row sniper | 90 | 1/2/2 | Ranged: shoots down its lane at the first enemy in it |
+| Wizard | Artillery | 80 | 1/1/2 | Front: a weak staff jab. Mid/back: a Magic Bolt at the first enemy down its lane |
 | Cleric | Support | 90 | 1/1/2 | Heals the most-hurt ally; a weak staff attack if none is hurt |
-| Witch | Control | 85 | 1/1/2 | Casts an element-keyed status on a rear enemy; deals no damage |
+| Witch | Control | 85 | 1/1/2 | Casts an element-keyed status down her lane; deals no damage |
 | Berserker | Vanguard bruiser | 120 | 2/1/1 | Melee: nearest reachable enemy row; hits hard, lightly armored |
-| Phalanx | Vanguard wall | 150 | 1/1/1 | Melee: nearest reachable row. Front/mid Guard instead of attacking |
+| Phalanx | Vanguard wall | 150 | 1/1/1 | Melee: nearest reachable row. Front/mid Guard the ally behind, or attack if none |
 | Ninja | Skirmisher | 85 | 2/1/1 | Melee: nearest reachable enemy row; very fast, no class advantage |
-| Valkyrie | Skirmisher | 105 | 2/1/2 | Melee up close; from the back row casts Lightning at the rearmost enemy |
-| Sorceress | Artillery | 78 | 1/1/2 | Front: a weak staff jab. Mid/back: a Magic Bolt at the rearmost enemy |
+| Valkyrie | Skirmisher | 105 | 2/1/2 | Melee up close; from the back row casts Lightning down its lane |
+| Sorceress | Artillery | 78 | 1/1/2 | Front: a weak staff jab. Mid/back: a Magic Bolt at the first enemy down its lane |
 | Golem | Brute wall | 300 | 2/1/1 | Melee brute: huge HP, hits hard, weak to magic; so large no unit may stand beside it |
 | Fencer | Duelist | 100 | 2/1/1 | Melee: nearest reachable enemy row; wins duels on crit and dodge, dies to focus fire |
 | Dragon Hunter | Dragonslayer | 100 | 2/1/1 | Melee: nearest reachable enemy row; deals ×1.5 to dragons, ordinary vs everyone else |
 | Hawkman | Skirmisher | 105 | 2/1/1 | Melee: nearest reachable enemy row; a reliable, unremarkable line-holder |
-| Vultan | Skirmisher | 110 | 2/1/2 | Melee up close; from the back row fires Wind Shot at the rearmost enemy |
-| Raven | Skirmisher | 105 | 2/1/2 | Melee up close; from the back row fires Thunder Arrow at the rearmost enemy |
-| Gryphon | Fast beast | 220 | 2/1/2 | Melee up close; from the back row fires Wind Shot at the rearmost enemy. Acts early; so large no unit may stand beside it |
+| Vultan | Skirmisher | 110 | 2/1/2 | Melee up close; from the back row fires Wind Shot down its lane |
+| Raven | Skirmisher | 105 | 2/1/2 | Melee up close; from the back row fires Thunder Arrow down its lane |
+| Gryphon | Fast beast | 220 | 2/1/2 | Melee up close; from the back row fires Wind Shot down its lane. Acts early; so large no unit may stand beside it |
 | Wyrm | All-row beast | 240 | 2/2/1 | Melee brute: bites from any row, twice from the middle; so large no unit may stand beside it |
 | Hellhound | Glass-cannon beast | 220 | 3/2/1 | Melee brute: three bites from the front row, the biggest burst in the game; so large no unit may stand beside it |
 | Whelp | Small dragon | 130 | 2/1/1 | Melee: nearest reachable enemy row. A 1-slot dragon: it stands anywhere, but hunters still hit it ×1.5 |
@@ -61,8 +61,8 @@ Where a unit stands decides how often it acts — the numbers above are actions 
 
 For most classes, row only changes that count. Seven classes' row also changes **what they do**:
 
-- **Knight** — front and back rows slash as normal; the **mid row raises a Guard shield instead of attacking**.
-- **Phalanx** — front and mid rows raise a Guard shield instead of attacking; the **back row bashes** as normal.
+- **Knight** — front and back rows slash as normal; the **mid row raises a Guard shield instead of attacking** — as long as an ally stands directly behind it (see Guard).
+- **Phalanx** — front and mid rows raise a Guard shield instead of attacking (when an ally stands directly behind; see Guard); the **back row bashes** as normal.
 - **Wizard and Sorceress** — mid and back rows cast the Magic Bolt; the **front row swings a weak, melee-targeted staff jab** instead (a real physical hit, not a spell).
 - **Valkyrie** — front and mid rows thrust her spear; from the **back row she casts Lightning** — a Magic Bolt with a storm on it.
 - **Vultan and Raven** — front and mid rows strike with their talons; from the **back row they shoot** — Wind Shot and Thunder Arrow, real arrows in all but name.
@@ -71,14 +71,14 @@ For most classes, row only changes that count. Seven classes' row also changes *
 
 The two boards face each other, front rows nearest. Your left column faces the enemy's right — one straight lane.
 
-- **Reach — melee only.** A melee unit can strike its facing enemy column and the columns beside it: a corner unit reaches two enemy columns, a center unit all three. When several targets in a row qualify, it favors its facing column, then the column nearer the center. **Last Stand:** if nothing is in reach, a melee unit strikes an out-of-reach enemy instead — a soldier never stands idle while an enemy lives.
-- **Ranged and magic reach the whole board.** Archers, the Cleric's staff, the Witch's curse, and the casters' Magic Bolts are not bound by columns — they choose across the entire enemy grid.
+- **Melee reach.** A melee unit can strike its facing enemy column and the columns beside it: a corner unit reaches two enemy columns, a center unit all three. When several targets in a row qualify, it favors its facing column, then the column nearer the center. **Last Stand:** if nothing is in reach, a melee unit strikes an out-of-reach enemy instead — a soldier never stands idle while an enemy lives.
+- **Ranged and magic use the same column reach, but not the wall.** Archers, the Cleric's staff, the Witch's curse, and the casters' Magic Bolts can target the facing enemy column and the columns beside it, at **any row** — the front line does not block them the way it blocks melee. Which unit they pick is described below. If nothing is in reach, they target any enemy instead.
 - **Melee (Knight, Berserker, Phalanx, Mercenary, Ninja, Fencer, Dragon Hunter, Hawkman, and the Golem — the Valkyrie, Vultan, and Raven up close; every monster's bites and claws too: the Wyrm, Hellhound, and Whelp from any row, the Gryphon and the six grown dragons up close).** Strikes the **nearest occupied enemy row** it can reach — a living front unit shields the rows behind it. No bypassing the wall.
-- **Ranged (Archer — plus the Vultan's and the Gryphon's Wind Shot and the Raven's Thunder Arrow from the back row).** Arrows arc over the front line and strike the **rearmost occupied enemy row** — the counter to artillery hiding in the back.
-- **Magic Bolt (Wizard, Sorceress — plus the Valkyrie's back-row Lightning).** A single bolt of pure magic at the **rearmost enemy**. It is not a blade or an arrow: it never crits, is never dodged, and passes straight through a Guard shield — the number it rolls is the number that lands.
+- **Ranged (Archer — plus the Vultan's and the Gryphon's Wind Shot and the Raven's Thunder Arrow from the back row).** An archer shoots **straight down its lane**: it picks its facing column first, and the **first enemy standing in that column** takes the arrow. An open lane lets it hit the back row; a unit standing in front screens everyone behind it in that column. Only if its own lane is empty does it look to the columns beside it.
+- **Magic Bolt (Wizard, Sorceress — plus the Valkyrie's back-row Lightning).** A single bolt of pure magic at the **first enemy down its lane** (the same lane rule as arrows). It is not a blade or an arrow: it never crits, is never dodged, and passes straight through a Guard shield — the number it rolls is the number that lands.
 - **Breath (the six grown dragons, from the BACK row only).** A gout of fire, frost, storm, acid, dread or radiance across a **whole enemy row** — the fullest one, and the rearmost of those if two are tied. It is **physical** damage (the dragon's strength against each defender's toughness), so a fallen leader's malus cuts it like any blade. But it is an area attack, so it takes no chances: it **never crits, is never dodged, and cannot be Guarded**. In Wipeout mode a breath deals **×0.75**, the same discount every area attack carries there — hitting a whole row every engagement adds up too fast otherwise. A dragon in the front or mid row **bites instead**; the breath is the price you pay for keeping it in the back.
 - **Heal (Cleric).** Restores the **living ally with the lowest HP share** (herself included). If nobody is hurt, she pokes with her staff instead — feebly.
-- **Curse (Witch).** Applies her prepared spell to the rearmost enemy, preferring one not yet afflicted. She deals no damage; she doesn't need to.
+- **Curse (Witch).** Applies her prepared spell down her lane like an arrow, skipping enemies who already bear it. If everyone in her reach is already cursed, she curses an uncursed enemy anywhere else; only when every enemy bears it is the cast wasted. She deals no damage; she doesn't need to.
 
 ## Monsters
 
@@ -103,7 +103,7 @@ Higher-DEX units — the Ninja above all, and the duelist Fencer close behind �
 
 ## Guard
 
-A Knight in the mid row, or a Phalanx in the front or mid row, spends its action raising a **Guard shield** instead of attacking. The shield covers two cells: the guarding unit's own, and the ally's directly behind it.
+A Knight in the mid row, or a Phalanx in the front or mid row, spends its action raising a **Guard shield** instead of attacking. The shield covers two cells: the guarding unit's own, and the ally's directly behind it. **With nobody behind it, a guard attacks instead** — it uses its back-row move (the Knight slashes, the Phalanx bashes). The check happens every action, so if the ally behind falls, the guard switches to attacking.
 
 The next single-target physical hit that lands on either shielded cell is cut down before it's counted — a **Phalanx's shield negates it completely** (zero damage), a **Knight's halves it**. Either way, the shield is then spent: the guard has to raise it again on a later action to protect anyone a second time. Magic, healing, and status effects pass straight through a shield untouched, and a dodged blow never spends the charge — only a landed hit does.
 
@@ -111,7 +111,7 @@ The next single-target physical hit that lands on either shielded cell is cut do
 
 Before battle you set one **tactic** for your whole army — how every unit chooses whom to hit. It is a second plan layered over your picks and placement, set at placement and hidden until the reveal (the enemy commits one too, unseen). It never changes *where* a unit can reach, only *which* legal target it prefers.
 
-- **Autonomous** — each unit targets by its own instinct: melee the nearest enemy row, ranged the rearmost.
+- **Autonomous** — each unit targets by its own instinct: melee the nearest enemy row, ranged the first enemy down its lane. The other tactics can reach past a screen: an archer told to attack the weakest will shoot a screened back-row unit.
 - **Attack Weakest** — the whole army focuses the enemy with the least HP left, to finish wounded units before they act again.
 - **Attack Strongest** — the whole army focuses the enemy with the most HP left, to break the toughest threat first.
 - **Attack Leader** — the whole army hunts the *enemy's* crowned leader. When that enemy leader can't be reached — or once it has fallen — each unit reverts to Autonomous for that action. (This tactic unlocks only after you crown your own leader; see "The Leader" below for what happens when **your own** leader falls.)
