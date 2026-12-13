@@ -15,12 +15,17 @@ import type { MatchSetup, Unit } from '../src/types';
  * engagement-by-engagement arithmetic is hand-derived there and the verdicts
  * here match those derivations exactly.
  */
-function setup(partial: Pick<MatchSetup, 'armies' | 'placements'>, seed: number, mode: MatchSetup['mode'] = 'single'): MatchSetup {
+function setup(
+  partial: Pick<MatchSetup, 'armies' | 'placements'>,
+  seed: number,
+  mode: MatchSetup['mode'] = 'single',
+  tactics: MatchSetup['tactics'] = { A: 'autonomous', B: 'autonomous' },
+): MatchSetup {
   return {
     seed,
     balanceVersion: BALANCE.version,
     mode,
-    tactics: { A: 'autonomous', B: 'autonomous' },
+    tactics,
     leaders: { A: 0, B: 0 },
     ...partial,
   };
@@ -30,6 +35,16 @@ function setup(partial: Pick<MatchSetup, 'armies' | 'placements'>, seed: number,
 function u(cls: Unit['class'], element: Unit['element'], name: string): Unit {
   return { class: cls, element, name };
 }
+
+/**
+ * Story 5.11: the archer goldens (#4, #5, #8) run A on `weakest`. Under the
+ * amended FR9 an Autonomous archer shoots the FRONTMOST unit of its facing
+ * lane, so it can no longer reach a screened back-line caster; a target tactic
+ * still can (sourced: tactics bypass front-row shields). Switching A's tactic
+ * — not moving units — restores each golden's original story with the same
+ * hit arithmetic, and pins that tactics-reach-past-the-screen rule.
+ */
+const A_WEAKEST: MatchSetup['tactics'] = { A: 'weakest', B: 'autonomous' };
 
 /** The 5-knight wall (front L/C/R + mid L/R) — shared by goldens #1/#3/#6/#7. */
 const WALL: MatchSetup['placements']['A'] = [
@@ -106,7 +121,8 @@ describe('golden battles', () => {
     // back-line heals hold the lanes even more comfortably, at 378/450 = 84%.
     const verdict = log.events[log.events.length - 1];
     if (verdict?.type === 'BattleEnded') {
-      expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 99, B: 84 } });
+      // Story 5.11: B 84 → 77 (lane-bound trades).
+      expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 99, B: 77 } });
     }
     expect(log.events.some((e) => e.type === 'UnitHealed')).toBe(true);
     expect(log).toMatchSnapshot();
@@ -158,7 +174,8 @@ describe('golden battles', () => {
     // 87% to 85%, nobody dead.
     const verdict = log.events[log.events.length - 1];
     if (verdict?.type === 'BattleEnded') {
-      expect(verdict).toEqual({ type: 'BattleEnded', winner: 'B', hpPct: { A: 85, B: 87 } });
+      // Story 5.11: 85/87 → 88/91. Still razor-thin and still B — the property.
+      expect(verdict).toEqual({ type: 'BattleEnded', winner: 'B', hpPct: { A: 88, B: 91 } });
     }
     expect(log.events.filter((e) => e.type === 'ActionSkipped' && e.reason === 'asleep').length).toBeGreaterThanOrEqual(3);
     expect(log.events.some((e) => e.type === 'UnitDied')).toBe(false);
@@ -233,23 +250,26 @@ describe('golden battles (story 1.6 — full roster era)', () => {
           },
         },
         7,
+        'single',
+        A_WEAKEST,
       ),
     );
-    // Re-recorded for story 5.4 (E5-D4: the blast rows became single-target
-    // bolts), audited event by event 2026-07-28. Hand-derived: A's archers
-    // snipe rearmost — A:0 → B:1 (facing), A:1 → B:0 — 30/shot (20 ×3/2
-    // hunt); A:2's bolt picks B:1 (rearmost, higher-col tie) for 19
-    // (mage→mage, single-target now). B's mages bolt BACK at A's back-row
-    // archers for 18 (24 ×3/4 — artillery into the sniper's symmetric edge).
-    // B:1's lane: 80 −30 −19 (pass 1) −30 (pass 2) = 1, and A:2's pass-2
-    // bolt finishes it — ONE kill, one target per event; the old two-mage
-    // blast kill is impossible by design now, and B:0 SURVIVES at 35, so
-    // there is NO LeaderFell in this battle anymore.
+    // Re-recorded for story 5.11 (A on `weakest` — see A_WEAKEST), audited
+    // event by event 2026-12-11. The hit arithmetic is unchanged from the 5.4
+    // derivation: A's archers pick B's two 80-hp mages through the screen —
+    // A:0 → B:1, A:1 → B:0 — 30/shot (20 ×3/2 hunt); A:2's bolt takes the
+    // 80/80 tie on B:1 (the ranged column chain) for 19 (mage→mage). B:1:
+    // 80 −30 −19 (pass 1) −30 (pass 2) = 1, and A:2's pass-2 bolt finishes it
+    // — ONE kill; B:0 SURVIVES at 35, so there is NO LeaderFell.
+    //
+    // B stays Autonomous, so its casters now shoot down their facing LANES
+    // (5.11): B:0 bolts A:1 for 18 twice, but B:1 bolts the front merc A:4
+    // (23) instead of an archer and dies before its second cast.
     //
     // Story 4.7's Guard beat still shows: B:3 (Knight, mid-left) Guard-halves
     // on pass 1 — shielding B:0 directly behind it — so A:1's pass-2 arrow
     // at B:0 (would-be 30) lands 15 with `redirectedFrom: 'B:3'` and the
-    // charge's `GuardEnded` right after. Verdict: A 418/520 = 80%,
+    // charge's `GuardEnded` right after. Verdict: A 403/510 = 79%,
     // B 369/550 = 67%.
     expect(log.events.filter((e) => e.type === 'UnitDied').map((e) => e.unit)).toEqual(['B:1']);
     expect(log.events.some((e) => e.type === 'LeaderFell')).toBe(false); // B:0 (B's leader) survives on 35 hp
@@ -266,12 +286,12 @@ describe('golden battles (story 1.6 — full roster era)', () => {
       expect(guardedArrow.targets).toEqual([{ unit: 'B:0', damage: 15, hpAfter: 35, outcome: 'hit' }]); // 30 halved, re-clamped
     }
     const verdict4 = log.events[log.events.length - 1];
-    expect(verdict4).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 80, B: 67 } });
+    expect(verdict4).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 79, B: 67 } }); // story 5.11: A 80 → 79 (B:1's bolt lands on the 110-hp merc, not an archer)
     expect(log).toMatchSnapshot();
   });
 
   it('golden #5: the poison duel — mirrored earth witches, ticks land but the arrows kill first', () => {
-    const log = resolveBattle(setup(POISON_DUEL, 5));
+    const log = resolveBattle(setup(POISON_DUEL, 5, 'single', A_WEAKEST));
     // Trace-verified for the 5-slot fixture (each tick hand-checked at
     // poisonDamage 15: archer 90→75, witch 85→70, merc 110→95): three
     // non-fatal ticks at the natural end, while B's witch falls to the
@@ -281,17 +301,21 @@ describe('golden battles (story 1.6 — full roster era)', () => {
     // B's melee then deals ×3/4 and takes ×5/4 physical, nudging the verdict
     // from the pre-4.5 76%/70% to 78%/69% (A survives a touch better, B a touch
     // worse). Poison/magic are untouched — the physical-only penalty.
+    // Story 5.11: A runs `weakest` (A_WEAKEST) — an Autonomous archer would now
+    // hit B's front knights in its lane and never reach the witch. The archers
+    // take her in four 28-damage arrows; 3 ticks, all non-fatal, as before.
+    // Verdict B 69 → 67 (B's lane-bound melee trades differently).
     expect(log.events.filter((e) => e.type === 'PoisonTicked').length).toBe(3);
     expect(log.events.some((e) => e.type === 'PoisonTicked' && e.hpAfter === 0)).toBe(false);
     expect(log.events.filter((e) => e.type === 'UnitDied').map((e) => e.unit)).toEqual(['B:0']);
     expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'B', unit: 'B:0' }]);
-    expect(log.events[log.events.length - 1]).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 78, B: 69 } });
+    expect(log.events[log.events.length - 1]).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 78, B: 67 } });
     expect(log).toMatchSnapshot();
   });
 });
 
 describe('golden battles (story 1.10 — until-wipeout mode)', () => {
-  it('golden #6: the multi-engagement wipe — knights grind mercs down over five engagements', () => {
+  it('golden #6: the multi-engagement wipe — knights grind mercs down over four engagements', () => {
     const log = resolveBattle(
       setup(
         {
@@ -312,16 +336,16 @@ describe('golden battles (story 1.10 — until-wipeout mode)', () => {
       ),
     );
     // wipeout.test.ts's `knightsVsMercs` fixture verbatim — the mercs are ground
-    // out over FIVE engagements (was four pre-4.7). B:0 (front-left) is B's
-    // default leader: its fall arms B's sober package (story 4.5, FR35), so
-    // B's mercs then deal ×3/4 physical. Story 4.7: A's mid knights Guard
-    // instead of attacking, so B's mid mercs take one fewer swing per
-    // engagement — the grind runs a beat slower, A holds 388/700 → 55% vs 0%
-    // (was 65% at 4.6, over four engagements).
-    expect(log.events.filter((e) => e.type === 'EngagementEnded').length).toBe(5);
+    // out over FOUR engagements (five from 4.7 to 5.10). B:0 (front-left) is B's
+    // default leader: its fall in engagement 2 arms B's sober package (story 4.5,
+    // FR35), so B's mercs then deal ×3/4 physical. Story 5.11: A's mid knights
+    // have nobody behind them, so they slash instead of Guarding (AC4) — the
+    // grind runs a beat faster, A holds 457/700 → 65% vs 0% (derivation in
+    // wipeout.test.ts).
+    expect(log.events.filter((e) => e.type === 'EngagementEnded').length).toBe(4);
     expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'B', unit: 'B:0' }]);
     const verdict = log.events[log.events.length - 1];
-    expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 55, B: 0 } });
+    expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 65, B: 0 } });
     expect(log).toMatchSnapshot();
   });
 
@@ -336,27 +360,32 @@ describe('golden battles (story 1.10 — until-wipeout mode)', () => {
     expect(log.events.filter((e) => e.type === 'EngagementEnded').length).toBe(BALANCE.engagementCap);
     expect(log.events.some((e) => e.type === 'UnitDied')).toBe(false);
     const verdict = log.events[log.events.length - 1];
-    expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 96, B: 81 } });
+    // Story 5.11: 96/81 → 98/77 (same shift as the wipeout.test equilibrium fixture).
+    expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 98, B: 77 } });
     expect(log).toMatchSnapshot();
   });
 
   it('golden #8: persisting poison — the earth-witch duel across engagements (FR19 Witch synergy)', () => {
-    const log = resolveBattle(setup(POISON_DUEL, 5, 'wipeout'));
+    const log = resolveBattle(setup(POISON_DUEL, 5, 'wipeout', A_WEAKEST));
     // golden #5's comp in wipeout is the poison showcase — dots re-tick at every
     // natural engagement end and compound into a FATAL tick (a PoisonTicked
-    // hpAfter 0). FR9 global range lets A's two archers snipe across the whole
-    // grid; B:0 (B's witch) is B's default leader, so her early fall arms B's
+    // hpAfter 0). A's `weakest` tactic lets its two archers reach past B's screen
+    // to its witch; B:0 (B's witch) is B's default leader, so her early fall arms B's
     // sober package (story 4.5, FR35) — B's melee then deals ×3/4 and takes ×5/4
     // physical. Story 4.6 (ADR 0003): the archers/knights now draw dodge/crit
     // per physical shot (2 crits, 4 dodges on this seed), which shifts the grind
     // — B collapses at engagement 4 (was 5 at 4.5, 6 pre-4.5), 15 ticks land, one
     // A knight (A:4) is lost, and A ends 36% vs 0%. Poison still survives every
     // StatusCleared seam across all engagements.
-    expect(log.events.filter((e) => e.type === 'EngagementEnded').length).toBe(4);
-    expect(log.events.filter((e) => e.type === 'PoisonTicked').length).toBe(15);
+    // Story 5.11: A runs `weakest` (A_WEAKEST, same reason as #5). B now
+    // collapses at engagement 5, 12 ticks land, A:4 is still the one A loss —
+    // to a FATAL tick — and A ends 37% vs 0%.
+    expect(log.events.filter((e) => e.type === 'EngagementEnded').length).toBe(5);
+    expect(log.events.filter((e) => e.type === 'PoisonTicked').length).toBe(12);
+    expect(log.events.flatMap((e) => (e.type === 'UnitDied' && e.unit.startsWith('A:') ? [e.unit] : []))).toEqual(['A:4']);
     expect(log.events.some((e) => e.type === 'PoisonTicked' && e.hpAfter === 0)).toBe(true);
     expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'B', unit: 'B:0' }]);
-    expect(log.events[log.events.length - 1]).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 36, B: 0 } });
+    expect(log.events[log.events.length - 1]).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 37, B: 0 } });
     expect(log).toMatchSnapshot();
   });
 });

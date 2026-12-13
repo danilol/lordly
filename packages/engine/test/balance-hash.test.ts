@@ -21,6 +21,7 @@ const EXPECTED_HASHES: Record<number, string> = {
   9: '57107fa9', // story 4.8: +golem class row (Brute, 2-slot monster, HP 300/VIT 36/MEN 8) — the FR38 wave-1 monster (Golem only — dragon deferred, dossier D-1b)
   10: '7d0a6a4e', // story 5.4: +5 human classes (fencer/dragonhunter/hawkman/vultan/raven) + `bolt` rows (casters lose splash, E5-D4; valkyrie Lightning + INT 18) + phalanx guard rows 1 action (E5-P2) + dragonslayer→dragon hunt (E5-P1, inert until 5.5)
   11: '7a76b29f', // story 5.5: +10 monster classes (3 beasts + the 1-slot Whelp + 6 breath dragons) + `breath` rows (E5-D7) + the `race` field on EVERY class (E5-D13 — leader eligibility becomes balance data, so all 17 shipped rows re-hash too, with zero stat changes)
+  12: '7a7d6e64', // story 5.11: RULES changed, ZERO stat-data change — exactly the version-5 (story 4.4) precedent. The ranged column SECTOR + per-column screening (FR9 amended) and the Guard fall-through (FR33) are resolve/targeting CODE, and E5-D19's Archer action cut was RETIRED before ship (E5-D19a), so no row moved. The bump exists PURELY to invalidate replay: the same stored setup resolves differently now, and `formatHistoryRow` gates Replay on `balanceVersion` equality (AD-8 / story 3.2), so without it old entries would replay WRONG while still offering the button.
 };
 
 describe('balance-hash guard (AD-8)', () => {

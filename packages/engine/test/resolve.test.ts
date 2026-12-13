@@ -531,30 +531,24 @@ describe('chassis properties (NFR2, FR20)', () => {
   });
 
   it('determinism anchor: pinned event-type sequence for a known setup', () => {
-    // Re-derived for story 5.4 (E5-D4: the casters' row blast became the
-    // single-target `bolt`): a wall of 5 knights vs a battery of 5 mages —
-    // the sim.test anchor pair. Bolts use RANGED targeting (rearmost row →
-    // facing column → center → higher column), so the battery snipes A's MID
-    // knights first and the FRONT knights survive to swing back — which makes
-    // the trace SEED-SPECIFIC now (physical hits draw dodge/crit; the old
-    // all-blast battle drew nothing). 0xbeef stays the pinned seed; every
-    // non-draw number below is hand-derived:
-    // Pass 1: each mage bolts for 34 (30 − floor(14/2) = 23, ×3/2 RPS —
-    // magic, single-target, zero draws). Rearmost = A's mid pair: B:3 (col 0,
-    // facing 2) → A:4; B:4 (facing 0) → A:3; B:0 → A:4; B:1 (facing 1,
-    // neither — higher col wins the tie) → A:4; B:2 → A:3. A's front knights
-    // answer with melee slashes for 19 (26 ×3/4 reverse-RPS): A:0 and A:1
-    // reach nearest-row B:4 (mid, their reach/tie rules), A:2 → B:3. A's mid
-    // knights Guard-half (their row move) — charges nothing physical ever
-    // tests.
-    // Pass 2 (back mages' 2nd action; front knights' 2nd): B:0 and B:1
-    // finish A:4 (38 → 4 → 0, died — NOT A's leader, so no LeaderFell);
-    // B:2 → A:3 (72 → 38). A:0/A:1's slashes at B:4 are both DODGED on this
-    // seed (mage DEX 14 → 4% each — the draws are the seed's); A:2 hits B:3
-    // for 19. A:4 died holding a Guard charge — a dead unit's charge expires
-    // SILENTLY (the expiry loop narrates living units only), so exactly ONE
-    // GuardEnded (A:3) closes the engagement.
-    // Verdict: A 458/700 → 65%, B 324/400 → 81%, winner B.
+    // Re-derived for story 5.11 (the OB64 targeting pass). A wall of 5 knights vs
+    // a battery of 5 mages — the sim.test anchor pair — on the pinned seed 0xbeef.
+    // Two 5.11 changes are both visible in the trace below, which is why this
+    // anchor is worth keeping:
+    //
+    // 1. LANE-FIRST ranged (E5-D20a). Each mage bolts down its own facing
+    //    column for 34 (30 − floor(14/2) = 23, ×3/2 artillery→vanguard; magic, so
+    //    single-target and zero draws). The battery no longer converges on A's mid
+    //    pair — it spreads across A:0/A:1/A:2, the frontmost occupant of each lane.
+    // 2. The GUARD FALL-THROUGH (AC4). A:3 and A:4 sit mid-left/mid-right with
+    //    nothing behind them, so instead of raising two charges nobody ever tests
+    //    they now SWING — `atk:A:3` and `atk:A:4` appear where two `GuardRaised`
+    //    used to, and no `GuardEnded` closes the engagement because no charge was
+    //    ever raised. That is the dominated-Guard fix visible in one trace.
+    //
+    // The knights answer for 19 (26 ×3/4 reverse-RPS) and 28 on a crit; dodges show
+    // as damage 0 — those are this seed's A3/A4 draws. B:4 falls in pass 2.
+    // Verdict: A 61%, B 70%, winner B.
     const s = setup(
       {
         armies: {
@@ -611,33 +605,32 @@ describe('chassis properties (NFR2, FR20)', () => {
     expect(trace).toEqual([
       'BattleStarted',
       'pass:1',
-      'atk:B:3>A:4-34',
-      'atk:B:4>A:3-34',
-      'atk:B:0>A:4-34',
-      'atk:B:1>A:4-34',
-      'atk:B:2>A:3-34',
+      'atk:B:3>A:2-34',
+      'atk:B:4>A:0-34',
+      'atk:B:0>A:2-34',
+      'atk:B:1>A:1-34',
+      'atk:B:2>A:0-34',
       'atk:A:0>B:4-19',
       'atk:A:1>B:4-19',
       'atk:A:2>B:3-19',
-      'GuardRaised',
-      'GuardRaised',
+      'atk:A:3>B:4-0', // dodged — and an ATTACK at all only because of AC4
+      'atk:A:4>B:3-0', // dodged — likewise
       'pass:2',
-      'atk:B:0>A:4-34',
-      'atk:B:1>A:4-34',
-      'died:A:4',
-      'atk:B:2>A:3-34',
-      'atk:A:0>B:4-0', // dodged (damage 0) — this seed's A3 draw
-      'atk:A:1>B:4-0', // dodged — likewise
+      'atk:B:0>A:2-34',
+      'atk:B:1>A:1-34',
+      'atk:B:2>A:0-34',
+      'atk:A:0>B:4-19',
+      'atk:A:1>B:4-28', // crit (×3/2 on 19) — this seed's A4 draw
+      'died:B:4',
       'atk:A:2>B:3-19',
-      'GuardEnded', // A:3 only — A:4 died holding its charge, which expires silently
       'EngagementEnded',
       'BattleEnded',
     ]);
     const verdict = log.events[log.events.length - 1];
     if (verdict?.type === 'BattleEnded') {
-      // Story 5.4: the single-target battery no longer erases the wall — the
-      // front knights live and answer. 458/700 vs 324/400, exact fractions.
-      expect(verdict).toEqual({ type: 'BattleEnded', winner: 'B', hpPct: { A: 65, B: 81 } });
+      // Story 5.11: lane-bound bolts spread the damage and A's mid pair now swings
+      // back, so both totals move (65/81 → 61/70). Winner unchanged.
+      expect(verdict).toEqual({ type: 'BattleEnded', winner: 'B', hpPct: { A: 61, B: 70 } });
     }
   });
 });

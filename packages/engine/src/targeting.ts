@@ -1,13 +1,14 @@
 /**
- * FR7 reach, FR9 global range, and FR34 tactics — the fixed two-step target
- * pipeline (story 4.4). Pure position/HP math over owner-local coordinates
+ * FR7 reach, FR9 ranged sector (amended by story 5.11 — it read "global range"
+ * until then), and FR34 tactics — the fixed two-step target pipeline (story 4.4). Pure position/HP math over owner-local coordinates
  * (AD-11). The two grids face each other with mirrored lanes: own column index
  * `i` faces enemy owner-local column index `2 − i` (the PRD's "your left column
  * faces the enemy's right").
  *
  * The pipeline is exactly two steps, in order:
- *   ① `legalTargets` — build the legal-target list (melee: reach-filtered with
- *      the FR7 Last Stand fallback; ranged/magic: the whole living grid, FR9).
+ *   ① `legalTargets` — build the legal-target list. BOTH modes are column-sector
+ *      filtered with a no-other-option fallback; only melee additionally narrows
+ *      to the nearest occupied row (the FR8 blockade).
  *   ② `applyTactic` — apply the army-wide tactic (FR34) over that list.
  * A tactic NEVER expands melee reach; Last Stand is the only reach relaxation,
  * and only when nothing is reachable. Everything here is deterministic — no
@@ -44,13 +45,20 @@ export function footprintCells(_cls: UnitClass, anchor: Placement): Placement[] 
   return [{ ...anchor }];
 }
 
-/** Melee is reach-filtered (FR7, with Last Stand); ranged/magic is global (FR9). */
+/** Both modes are column-sector filtered; melee alone narrows to the nearest row. */
 export type TargetingMode = 'melee' | 'ranged';
 
 /**
- * The enemy owner-local column indices a unit at `ownColIndex` can act on
- * (FR7, melee only): its facing column `2 − i` plus adjacent columns. Corner
- * units reach two enemy columns; the center unit reaches all three.
+ * The enemy owner-local column indices a unit at `ownColIndex` can act on: its
+ * facing column `2 − i` plus adjacent columns. Corner units reach two enemy
+ * columns; the center unit reaches all three.
+ *
+ * This is OB64's **column sector** rule and it governs BOTH modes since story
+ * 5.11 — melee via FR7 reach, ranged via FR9's amended sector (it was
+ * melee-only while FR9 read "global range"). Sourced: "you can only attack
+ * characters in the column across from you, or one column to the left or right
+ * … unless there's no other option" — the trailing clause is the fallback both
+ * modes implement in `legalTargets`, NOT a hard block.
  */
 export function reachableEnemyCols(ownColIndex: number): readonly number[] {
   const facing = 2 - ownColIndex;
@@ -71,8 +79,16 @@ export function reachableEnemyCols(ownColIndex: number): readonly number[] {
  *   back to ALL living enemies (still nearest-row) — the **Last Stand** rule
  *   (FR7): a melee unit whose reach is empty may target out-of-reach enemies, so
  *   a battle never stalls with living units unable to act.
- * - `ranged`: ALL living enemies, any row (FR9 global range — arrows/magic arc
- *   over the front, so a target tactic DOES pick across rows).
+ * - `ranged`: living enemies in the same COLUMN SECTOR (story 5.11, FR9
+ *   amended — it read "global range" until then, which was the divergence from
+ *   OB64), with the same no-other-option fallback. **Every ROW stays legal**:
+ *   PER-COLUMN SCREENING (see `rangedCmp`) is a PREFERENCE, deliberately not a
+ *   legality filter, because a target tactic must still be able to reach a
+ *   screened unit — sourced: under Leader "the Left Archer will shoot them
+ *   immediately, bypassing front-row shields".
+ *
+ * The melee/ranged difference is therefore exactly ONE thing since 5.11: melee
+ * narrows to the nearest occupied row, ranged does not.
  *
  * CONTRACT: returned indices are positional into `candidates` as passed;
  * callers projecting their own unit list must keep the projection parallel.
@@ -82,8 +98,12 @@ export function legalTargets(mode: TargetingMode, attackerColIndex: number, cand
   candidates.forEach((c, i) => {
     if (c.alive) living.push(i);
   });
-  if (mode === 'ranged') return living;
-  const reach = reachableEnemyCols(attackerColIndex);
+  const sector = reachableEnemyCols(attackerColIndex);
+  if (mode === 'ranged') {
+    const inSector = living.filter((i) => sector.includes((candidates[i] as TargetCandidate).colIndex));
+    return inSector.length > 0 ? inSector : living; // sector, or the no-other-option fallback
+  }
+  const reach = sector;
   const reachable = living.filter((i) => reach.includes((candidates[i] as TargetCandidate).colIndex));
   const pool = reachable.length > 0 ? reachable : living; // reach, or FR7 Last Stand
   // FR8 blockade: only the nearest occupied row of the pool is legal for melee.
@@ -102,8 +122,8 @@ export type RankCmp = (a: TargetCandidate, b: TargetCandidate) => number;
 /**
  * Step ② — apply the army-wide tactic over the legal list, returning the chosen
  * index or `undefined` (empty list → the action is spent with no effect). `cmp`
- * is the class's Autonomous priority (melee: nearest row then FR8 columns;
- * ranged: rearmost row then FR8 columns) — the single source of deterministic
+ * is the Autonomous priority comparator (`autonomousCmp` for melee,
+ * `rangedCmp` for ranged — which adds per-column screening) — the single source of deterministic
  * tie-breaking (FR20 — no new randomness):
  * - `autonomous`: the `cmp` best.
  * - `weakest` / `strongest`: min / max absolute current HP, ties → `cmp`.
@@ -149,10 +169,11 @@ export function applyTactic(
 }
 
 /**
- * The Autonomous priority comparator for a melee attacker at `attackerColIndex`:
- * nearest row → FR8 column chain (facing → center → attacker's-view left).
+ * The base Autonomous priority: **nearest row first**, then the FR8 column chain
+ * (facing → center → attacker's-view left). Every unit occupies one cell, so its
+ * row is simply `rowIndex`; front = 0, back = 2. Used directly by melee.
  */
-export function meleeCmp(attackerColIndex: number): RankCmp {
+function autonomousCmp(attackerColIndex: number): RankCmp {
   const facing = 2 - attackerColIndex;
   return (a, b) =>
     a.rowIndex - b.rowIndex ||
@@ -162,18 +183,42 @@ export function meleeCmp(attackerColIndex: number): RankCmp {
 }
 
 /**
- * The Autonomous priority comparator for a ranged/magic attacker: REARMOST row →
- * the same FR8 column chain. Arrows arc over the front to snipe the back line;
- * the column chain still reads from the attacker's facing lane. Every unit
- * (small or monster) occupies one cell, so its row is simply `rowIndex`.
+ * The ranged Autonomous priority: **the facing LANE first, then depth within
+ * that lane.** Column chain (facing → center → attacker's-view left), then
+ * nearest row.
+ *
+ * This IS the per-column screening rule, expressed in the form that has no dead
+ * branch. "You cannot shoot through a body standing in front of your target, in
+ * that target's own column" and "pick the lane first, then its frontmost
+ * occupant" describe the same function: the frontmost living unit of a lane is
+ * by definition the only unscreened one, and the row term selects exactly it.
+ * An explicit `screened(a) - screened(b)` term was written first and then
+ * REMOVED after a mutation check proved it could never change an outcome —
+ * disabling it failed no test, because within a lane the row tie-break already
+ * picks the frontmost. Shipping a provably inert comparison term would have been
+ * a defect, not extra safety.
+ *
+ * **Story 5.11, decision E5-D20a (amends E5-D20; Danilo-approved 2026-12-12).** The first form was a
+ * GLOBAL front-first row preference — row before column. It swept badly: six
+ * archetypes out of or near the band and `gale` at 14% single, because any comp
+ * screening a caster became untouchable while every ranged comp collapsed.
+ * Swapping the precedence to lane-before-row is both gentler and closer to the
+ * sources: "if there is anyone **in your column** behind you, ranged attacks are
+ * affected" is a per-lane statement, not a whole-board row preference. An archer
+ * shoots straight down its facing lane — deep if that lane is open, into the
+ * screen if it is not.
+ *
+ * NOT a legality filter: `legalTargets` keeps every row legal so
+ * `leader`/`weakest`/`strongest` can still reach a screened unit, which the
+ * sources require ("bypassing front-row shields" under Leader).
  */
-export function rangedCmp(attackerColIndex: number): RankCmp {
+function rangedCmp(attackerColIndex: number): RankCmp {
   const facing = 2 - attackerColIndex;
   return (a, b) =>
-    b.rowIndex - a.rowIndex ||
     (a.colIndex === facing ? 0 : 1) - (b.colIndex === facing ? 0 : 1) ||
     Math.abs(a.colIndex - 1) - Math.abs(b.colIndex - 1) ||
-    2 - a.colIndex - (2 - b.colIndex);
+    2 - a.colIndex - (2 - b.colIndex) ||
+    a.rowIndex - b.rowIndex;
 }
 
 /**
@@ -182,7 +227,7 @@ export function rangedCmp(attackerColIndex: number): RankCmp {
  */
 export function selectMeleeTarget(attackerColIndex: number, candidates: readonly TargetCandidate[], tactic: Tactic, leaderId?: UnitId): number | undefined {
   const legal = legalTargets('melee', attackerColIndex, candidates);
-  return applyTactic(legal, candidates, tactic, meleeCmp(attackerColIndex), leaderId);
+  return applyTactic(legal, candidates, tactic, autonomousCmp(attackerColIndex), leaderId);
 }
 
 /**

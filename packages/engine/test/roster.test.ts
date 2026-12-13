@@ -22,8 +22,8 @@ const u = (cls: UnitClass, element: Element, name = 'Aldric'): Unit => ({ class:
 const byType = <T extends BattleEvent['type']>(log: { events: readonly BattleEvent[] }, type: T) =>
   log.events.filter((e): e is Extract<BattleEvent, { type: T }> => e.type === type);
 
-describe('FR9 Archer — rearmost reachable, arcs over the front line', () => {
-  it('snipes the artillery: hits the rearmost reachable enemy, not the front line', () => {
+describe('FR9 Archer — sector-restricted, lane-first (story 5.11)', () => {
+  it('hits the knight screening its lane, not the artillery behind it — the screen works now (E5-D20a)', () => {
     const log = resolveBattle(
       setup({
         armies: {
@@ -51,11 +51,17 @@ describe('FR9 Archer — rearmost reachable, arcs over the front line', () => {
     const archerShots = byType(log, 'UnitAttacked').filter((a) => a.source === 'A:0');
     expect(archerShots.length).toBe(2);
     for (const shot of archerShots) {
-      // rearmost reachable = the back-row mage, over the front knights; archer beats mage ×3/2: 24−4=20 → 30.
-      // (B's melee fillers can't touch the back-row archer, and B's mage bolts back at it —
-      // 18/cast (24 ×3/4) on 90 hp — so both shots land: 80→50→20, no deaths in between.)
+      // INVERTED by story 5.11. Under the old rearmost-first rule this sniped the
+      // back-row mage (B:1) for 30, arcing over the front knights — that was the
+      // whole point of the old test. Lane-first now means a unit in front SCREENS
+      // the artillery behind it in its column — the strategic depth E5-D20a exists
+      // to create. Derivation: archer at back-CENTRE (own col 1 → sector all three,
+      // facing col 1). Its facing lane holds B:0 (front), B:4 (mid) and B:1 (back);
+      // the frontmost, B:0, takes the arrow and screens the mage. Damage: archer STR 24 − floor(knight
+      // VIT 28 / 2) = 10, then ×3/4 — sniper attacking vanguard is the REVERSE of
+      // the symmetric vanguard→sniper edge, so it takes the disadvantage → 7.
       expect(shot.kind).toBe('arrow');
-      expect(shot.targets).toEqual([{ unit: 'B:1', damage: 30, hpAfter: expect.any(Number), outcome: 'hit' }]);
+      expect(shot.targets).toEqual([{ unit: 'B:0', damage: 7, hpAfter: expect.any(Number), outcome: 'hit' }]);
     }
   });
 });
@@ -85,7 +91,7 @@ describe('story 5.4 `bolt` — the casters’ single-target magic (E5-D4; FR10�
       },
     });
 
-  it('bolts ONE enemy via ranged targeting (rearmost row, then the FR8 column chain) at the unattenuated magic number', () => {
+  it('bolts ONE enemy via ranged targeting (facing lane, then its frontmost unit) at the unattenuated magic number', () => {
     const log = resolveBattle(boltBattle());
     const bolts = byType(log, 'UnitAttacked').filter((a) => a.source === 'A:2');
     expect(bolts.length).toBeGreaterThan(0);
@@ -93,11 +99,12 @@ describe('story 5.4 `bolt` — the casters’ single-target magic (E5-D4; FR10�
       expect(b.kind).toBe('bolt');
       expect(b.targets).toHaveLength(1); // single-target — E5-D4's whole point
     }
-    // A:2 sits back-center (col 1, facing 1). B's rearmost row is back: B:0
-    // (col 0) and B:1 (col 2) — neither facing, equal center distance, the
-    // higher column wins the tie → B:1. mage → mage: 30 − floor(22/2) = 19, neutral.
-    expect(bolts[0]?.targets[0]?.unit).toBe('B:1');
-    expect(bolts[0]?.targets[0]?.damage).toBe(19);
+    // Re-derived for story 5.11 (lane-first, E5-D20a). A:2 sits back-centre (own
+    // col 1 → sector all three, facing col 1). Its facing lane's frontmost unit is
+    // B:2 (front-centre), a KNIGHT, which screens B:1 behind it. mage → knight: INT 30 − floor(MEN 14/2) = 23, then ×3/2 (artillery
+    // → vanguard, symmetric attacker) → 34. (Was B:1, a back-row mage, for 19.)
+    expect(bolts[0]?.targets[0]?.unit).toBe('B:2');
+    expect(bolts[0]?.targets[0]?.damage).toBe(34);
   });
 
   it('an all-bolt battle consumes ZERO battle-stream draws beyond the engagement tie flip (ADR 0003) — logs are identical across seeds with the same flip', () => {
@@ -278,7 +285,17 @@ describe('FR11 Cleric — heal lowest exact HP fraction, cap, staff fallback', (
 });
 
 describe('FR12/FR16 Witch — casts, prefer-unaffected, fizzle, spells', () => {
-  it('water witch sleeps the rearmost reachable enemy; the target visibly loses its actions', () => {
+  it('water witch sleeps a back-row archer isolated by the SECTOR; the target visibly loses its actions', () => {
+    // Story 5.11 re-laid this board. The point of the test is that a SLEPT unit
+    // loses its actions, and it needs the archer to be the cast target for that.
+    // Lane-first (E5-D20a) would send a back-centre witch at the frontmost unit of
+    // B's centre lane, so the archer would never be slept and the test would stop
+    // testing sleep. Fix: give the archer a lane of its own. The witch sits
+    // back-LEFT (own col 0 → sector = enemy cols {2, 1}, facing col 2) and every
+    // B unit except the archer is parked in column 0 or at back-centre, so the
+    // archer at back-RIGHT is the only unit in her facing lane and lane-first
+    // picks it. A's knights are melee and
+    // blocked by B's front line, so it survives to skip both its actions.
     const log = resolveBattle(
       setup({
         armies: {
@@ -287,18 +304,18 @@ describe('FR12/FR16 Witch — casts, prefer-unaffected, fizzle, spells', () => {
         },
         placements: {
           A: [
-            { row: 'back', col: 'center' },
+            { row: 'back', col: 'left' }, // witch: sector = enemy cols {2,1}, facing 2
             { row: 'front', col: 'left' },
             { row: 'front', col: 'right' },
             { row: 'front', col: 'center' },
             { row: 'mid', col: 'center' },
           ],
           B: [
-            { row: 'front', col: 'left' },
-            { row: 'back', col: 'center' }, // archer = the ONLY back-row unit → rearmost reachable
-            { row: 'front', col: 'right' },
-            { row: 'front', col: 'center' },
-            { row: 'mid', col: 'center' },
+            { row: 'front', col: 'left' }, // col 0 — OUT of the witch's sector
+            { row: 'back', col: 'right' }, // archer — in sector, facing column, rearmost in sector
+            { row: 'mid', col: 'left' }, // col 0 — out of sector
+            { row: 'back', col: 'left' }, // col 0 — out of sector
+            { row: 'back', col: 'center' }, // in sector but loses the facing-column tie
           ],
         },
       }),
@@ -397,8 +414,8 @@ describe('FR12/FR16 Witch — casts, prefer-unaffected, fizzle, spells', () => {
           ],
           B: [
             { row: 'front', col: 'left' },
-            { row: 'front', col: 'center' },
-            { row: 'back', col: 'center' }, // the ONLY back-row unit → weakened first
+            { row: 'front', col: 'center' }, // story 5.11: the witch's lane-first pick (frontmost in her facing lane)
+            { row: 'back', col: 'center' },
             { row: 'mid', col: 'left' },
             { row: 'mid', col: 'right' },
           ],
@@ -406,9 +423,13 @@ describe('FR12/FR16 Witch — casts, prefer-unaffected, fizzle, spells', () => {
       }),
     );
     const weakenCast = byType(log, 'StatusApplied').find((s) => s.spell === 'weaken');
-    expect(weakenCast?.target).toBe('B:2');
-    // B:2 (back knight, 1 action) attacks AFTER the witch (AGI 26 > 8): halved 16 → 8.
-    const weakenedHit = byType(log, 'UnitAttacked').find((a) => a.source === 'B:2');
+    // Story 5.11: the witch's Autonomous pick is now B:1 (front-centre, her facing
+    // column) rather than the lone back-row B:2. The property under test is
+    // unchanged and so is the arithmetic — B:1 is also a knight, so knight→knight
+    // 30 − floor(28/2) = 16 still halves to 8.
+    expect(weakenCast?.target).toBe('B:1');
+    // B:1 attacks AFTER the witch (AGI 26 > 8): halved 16 → 8.
+    const weakenedHit = byType(log, 'UnitAttacked').find((a) => a.source === 'B:1');
     expect(weakenedHit?.targets[0]?.damage).toBe(8);
   });
 });
@@ -418,44 +439,49 @@ describe('FR16 poison — ticks at natural engagement end, can kill, ordered by 
     setup(
       {
         armies: {
-          A: [u('archer', 'fire'), u('archer', 'water'), u('witch', 'earth'), u('knight', 'wind'), u('knight', 'earth')],
+          A: [u('archer', 'fire'), u('archer', 'water'), u('witch', 'earth'), u('cleric', 'wind'), u('cleric', 'earth')],
           B: [u('witch', 'earth'), u('knight', 'earth'), u('knight', 'water'), u('knight', 'fire'), u('knight', 'wind')],
         },
         placements: {
           A: [
-            // Front-row archer = 1 action (story 3.0 retune: at the hunt's
-            // ×3/2 the old 4 back-row shots would kill the witch outright —
-            // 3 shots leave her at 1 hp so the TICK still lands the kill).
-            { row: 'front', col: 'left' },
-            { row: 'back', col: 'right' },
-            { row: 'back', col: 'center' },
+            // Story 5.11 re-laid this board TWICE. It originally relied on ranged
+            // being REARMOST-first (archers sniping B's back-row witch to 1 hp so
+            // the poison tick landed the kill). The final rule is lane-first
+            // (E5-D20a), so what matters is which COLUMN an attacker faces,
+            // not which row is nearest: everything relevant is stacked in the
+            // CENTRE lane so the attackers and the poison actually meet.
+            //
+            // The property under test is unchanged — a poisoned unit whittled to
+            // <= `poisonDamage` (15) dies to the tick, emitting hpAfter 0 followed
+            // by UnitDied — but the unit it happens to is now A:0, the front-centre
+            // archer that B's knights grind down, rather than B's witch.
             { row: 'front', col: 'center' },
-            { row: 'front', col: 'right' },
+            { row: 'back', col: 'center' },
+            { row: 'mid', col: 'center' },
+            { row: 'back', col: 'left' },
+            { row: 'back', col: 'right' },
           ],
           B: [
-            { row: 'back', col: 'center' }, // the ONLY unit in the archers' rearmost reach → all 3 arrows
+            { row: 'front', col: 'center' },
+            { row: 'mid', col: 'center' },
+            { row: 'back', col: 'center' },
             { row: 'front', col: 'left' },
             { row: 'front', col: 'right' },
-            { row: 'front', col: 'center' },
-            { row: 'mid', col: 'center' }, // A witch's 2nd cast poisons this rearmost-unaffected knight
           ],
         },
       },
-      5,
+      3,
     );
 
   it('a unit whittled to ≤15 hp dies to the tick: PoisonTicked{hpAfter: 0} → UnitDied', () => {
     const log = resolveBattle(poisonDuel());
     const ticks = byType(log, 'PoisonTicked');
-    // Both earth witches landed both casts; ticks run in unit order (A before B):
-    // B's witch poisons A:2 then A:1 (rearmost, then rearmost-unaffected); A's
-    // witch poisons B:0 then B:4 (B's melee fillers stay front/mid, so nothing
-    // steals the rearmost slot and no filler shoots a 4th arrow).
-    expect(ticks.map((t) => t.unit)).toEqual(['A:1', 'A:2', 'B:0', 'B:4']);
+    // Ticks run in unit order (A before B). Re-derived for story 5.11's board.
+    expect(ticks.map((t) => t.unit)).toEqual(['A:0', 'B:0']);
     const fatal = ticks.find((t) => t.hpAfter === 0);
-    expect(fatal?.unit).toBe('B:0'); // the arrow-riddled witch: 85 − 3×28 = 1 (28 = hunt ×3/2 on 24 − floor(10/2) = 19)
+    expect(fatal?.unit).toBe('A:0'); // ground to <=15 by B's knights, then finished by the 15-damage tick
     const i = log.events.indexOf(fatal as BattleEvent);
-    expect(log.events[i + 1]).toEqual({ type: 'UnitDied', unit: 'B:0' });
+    expect(log.events[i + 1]).toEqual({ type: 'UnitDied', unit: 'A:0' });
     // All ticks precede EngagementEnded; the snapshot carries post-tick hp.
     const engIdx = log.events.findIndex((e) => e.type === 'EngagementEnded');
     expect(log.events.indexOf(ticks[0] as BattleEvent)).toBeLessThan(engIdx);
@@ -504,7 +530,7 @@ describe('FR12/FR16 witch cast fizzle (no stack, deterministic)', () => {
 });
 
 describe('FR14/FR32 roster wave 1 — new classes act by their ROLE (story 4.3; casters re-kitted by 5.4/E5-D4)', () => {
-  // Sorceress (Artillery) bolts a single rearmost target like the Wizard;
+  // Sorceress (Artillery) bolts a single FRONT-row target like the Wizard (5.11);
   // Berserker (Vanguard) melees the nearest reachable like the Knight.
   const log = resolveBattle(
     setup({
@@ -531,15 +557,16 @@ describe('FR14/FR32 roster wave 1 — new classes act by their ROLE (story 4.3; 
     }),
   );
 
-  it('the Sorceress bolts (Artillery, story 5.4): every attack is a single-target bolt at the rearmost enemy', () => {
+  it('the Sorceress bolts (Artillery, story 5.4): every attack is a single-target bolt at the frontmost enemy of its facing lane (5.11)', () => {
     const shots = byType(log, 'UnitAttacked').filter((a) => a.source === 'A:0');
     expect(shots.length).toBeGreaterThan(0);
     for (const s of shots) {
       expect(s.kind).toBe('bolt');
       expect(s.targets).toHaveLength(1); // E5-D4: the splash is gone
     }
-    // Rearmost = B's lone back-row archer (back-center — her facing column).
-    expect(shots[0]?.targets[0]?.unit).toBe('B:4');
+    // Story 5.11: sorceress at back-centre (own col 1 → sector all, facing col 1).
+    // The frontmost unit of her facing lane is B:1 (front-centre). Was B:4, the lone back-row archer, under rearmost-first.
+    expect(shots[0]?.targets[0]?.unit).toBe('B:1');
   });
 
   it('the Berserker melees a single nearest target (Vanguard): every attack is a slash on one unit', () => {
@@ -591,19 +618,25 @@ describe('story 5.4 human wave — the mixed kits route by ROW MOVE (ROSTER.md; 
       expect(s.kind).toBe('bolt');
       expect(s.targets).toHaveLength(1);
       expect(s.targets[0]?.outcome).toBe('hit'); // magic: no crit, no dodge
-      // Rearmost = B:4 (back-center): 18 − floor(14/2) = 11, no relation.
-      expect(s.targets[0]?.unit).toBe('B:4');
+      // Story 5.11: Valkyrie at back-LEFT → own col 0, so her sector is enemy
+      // cols {2, 1} and her facing column is 2. B's nearest occupied row in that
+      // sector is FRONT (B:1 col 1, B:2 col 2); facing wins → B:2. The damage is
+      // unchanged because the target is still a knight: 18 − floor(14/2) = 11,
+      // no relation. (Was B:4, back-centre, under rearmost-first.)
+      expect(s.targets[0]?.unit).toBe('B:2');
       expect(s.targets[0]?.damage).toBe(11);
     }
   });
 
-  it('the back-row Vultan fires Wind Shot: kind `arrow`, single target, PHYSICAL ranged (rearmost, over the front)', () => {
+  it('the back-row Vultan fires Wind Shot: kind `arrow`, single target, PHYSICAL ranged (lane-first in sector, 5.11)', () => {
     const shots = byType(log, 'UnitAttacked').filter((a) => a.source === 'A:1');
     expect(shots.length).toBe(2); // back row: 2 actions
     for (const s of shots) {
       expect(s.kind).toBe('arrow');
       expect(s.targets).toHaveLength(1);
-      expect(s.targets[0]?.unit).toBe('B:4'); // rearmost — an arrow arcs over the front line
+      // Story 5.11: Vultan at back-RIGHT → own col 2, sector enemy cols {0, 1},
+      // facing col 0. The frontmost unit of that facing lane is B:0 (front-left). (Was B:4 under rearmost-first.)
+      expect(s.targets[0]?.unit).toBe('B:0');
       // Physical: 26 − floor(28/2) = 12 neutral; a crit lands 18, a dodge 0.
       expect([0, 12, 18]).toContain(s.targets[0]?.damage);
     }
@@ -680,21 +713,31 @@ describe('FR34 tactics wired through resolve (story 4.4)', () => {
           { row: 'front', col: 'left' }, // B:0
           { row: 'front', col: 'center' }, // B:1 — the designated leader
           { row: 'front', col: 'right' }, // B:2
-          { row: 'mid', col: 'center' }, // B:3 — Autonomous rearmost among front/mid... see below
-          { row: 'back', col: 'center' }, // B:4 mage — Autonomous (rearmost) pick
+          { row: 'mid', col: 'center' }, // B:3
+          { row: 'back', col: 'center' }, // B:4 mage — crowned in the leader run
         ],
       },
     });
+    // Story 5.11 INVERTED which unit is crowned, to keep this test discriminating.
+    // Lane-first (E5-D20a) means Autonomous now picks the FRONT-CENTRE B:1 — which
+    // used to be the leader pick, so crowning B:1 would make both runs agree and
+    // the test would prove nothing. Crowning the BACK-row mage B:4 instead is the
+    // stronger form: it pins AC2 directly — the ranged legal list stays
+    // row-unrestricted, so a target tactic still ARCS OVER the front line even
+    // though Autonomous prefers it.
     const auto = byType(resolveBattle(withTactics(base, { A: 'autonomous', B: 'autonomous' }, { A: 0, B: 0 })), 'UnitAttacked').find((e) => e.source === 'A:0');
-    const leader = byType(resolveBattle(withTactics(base, { A: 'leader', B: 'autonomous' }, { A: 0, B: 1 })), 'UnitAttacked').find((e) => e.source === 'A:0');
-    expect(auto?.targets[0]?.unit).toBe('B:4'); // Autonomous ranged: rearmost (the back mage)
-    expect(leader?.targets[0]?.unit).toBe('B:1'); // Leader: the crowned front-center unit
+    const leader = byType(resolveBattle(withTactics(base, { A: 'leader', B: 'autonomous' }, { A: 0, B: 4 })), 'UnitAttacked').find((e) => e.source === 'A:0');
+    expect(auto?.targets[0]?.unit).toBe('B:1'); // Autonomous ranged: frontmost unit of the facing lane
+    expect(leader?.targets[0]?.unit).toBe('B:4'); // Leader: arcs over the front to the crowned back mage
   });
 
   it('bolt under leader snipes the crowned unit directly (story 5.4) — ranged targeting, so the tactic picks across rows', () => {
-    // Autonomous bolt → the rearmost B:4; crowning FRONT-CENTER B:1 must pull
-    // the bolt off its rearmost pick and onto the leader (FR9 global range:
-    // rows never gate a ranged tactic).
+    // Story 5.11: Autonomous bolt → the FRONT-CENTRE B:1 (lane-first: frontmost
+    // in the facing column); crowning the BACK-row B:4 must pull the bolt off that pick and
+    // over the front line onto the leader. Same inversion as the archer test
+    // above and for the same reason — under lane-first, crowning B:1 would make
+    // both runs agree. This is the AC2 property: the ranged legal list is
+    // row-unrestricted, so a target tactic is never gated by rows.
     const base = setup({
       armies: {
         A: [u('sorceress', 'fire'), u('cleric', 'water'), u('cleric', 'wind'), u('cleric', 'earth'), u('cleric', 'fire')],
@@ -710,19 +753,19 @@ describe('FR34 tactics wired through resolve (story 4.4)', () => {
         ],
         B: [
           { row: 'front', col: 'left' }, // B:0
-          { row: 'front', col: 'center' }, // B:1 — crowned in the leader run
+          { row: 'front', col: 'center' }, // B:1 — the Autonomous bolt pick (frontmost in the facing lane)
           { row: 'front', col: 'right' }, // B:2
           { row: 'mid', col: 'center' }, // B:3
-          { row: 'back', col: 'center' }, // B:4 — rearmost: the Autonomous bolt pick
+          { row: 'back', col: 'center' }, // B:4 — crowned in the leader run
         ],
       },
     });
     const auto = byType(resolveBattle(withTactics(base, { A: 'autonomous', B: 'autonomous' }, { A: 0, B: 0 })), 'UnitAttacked').find((e) => e.source === 'A:0');
-    const leader = byType(resolveBattle(withTactics(base, { A: 'leader', B: 'autonomous' }, { A: 0, B: 1 })), 'UnitAttacked').find((e) => e.source === 'A:0');
-    // Autonomous: the rearmost enemy, one target.
-    expect(auto?.targets.map((t) => t.unit)).toEqual(['B:4']);
-    // Leader: the crowned front-center unit, one target.
-    expect(leader?.targets.map((t) => t.unit)).toEqual(['B:1']);
+    const leader = byType(resolveBattle(withTactics(base, { A: 'leader', B: 'autonomous' }, { A: 0, B: 4 })), 'UnitAttacked').find((e) => e.source === 'A:0');
+    // Autonomous: the FRONT-row enemy in the facing column, one target.
+    expect(auto?.targets.map((t) => t.unit)).toEqual(['B:1']);
+    // Leader: the crowned BACK-row unit — the bolt arcs over the front, one target.
+    expect(leader?.targets.map((t) => t.unit)).toEqual(['B:4']);
   });
 
   it("witch + weakest: casts on the lowest-HP unafflicted enemy, not the rearmost (dossier §4's prefer-unafflicted-then-tactic order)", () => {
@@ -746,8 +789,14 @@ describe('FR34 tactics wired through resolve (story 4.4)', () => {
           { row: 'mid', col: 'left' },
         ],
         B: [
-          { row: 'back', col: 'center' }, // B:0 knight (140 hp) — rearmost, the Autonomous pick
-          { row: 'front', col: 'center' }, // B:1 sorceress (78 hp) — lowest HP, NOT rearmost
+          // Story 5.11: these two SWAPPED cells. Lane-first (E5-D20a) made
+          // Autonomous prefer the frontmost unit of its lane, so with the old layout Autonomous and
+          // weakest both picked the front-centre sorceress and the test stopped
+          // discriminating. Inverting it restores the contrast AND makes the
+          // weakest tactic demonstrate the row-arc: the low-HP unit is now BEHIND
+          // the Autonomous pick.
+          { row: 'front', col: 'center' }, // B:0 knight (140 hp) — the Autonomous pick (frontmost in the facing lane)
+          { row: 'back', col: 'center' }, // B:1 sorceress (78 hp) — lowest HP, behind the front line
           { row: 'front', col: 'left' },
           { row: 'front', col: 'right' },
           { row: 'mid', col: 'center' },
@@ -760,8 +809,8 @@ describe('FR34 tactics wired through resolve (story 4.4)', () => {
     const weakCast = byType(resolveBattle(withTactics(base, { A: 'weakest', B: 'autonomous' }, { A: 0, B: 0 })), 'StatusApplied').find(
       (e) => e.source === 'A:0',
     );
-    expect(autoCast?.target).toBe('B:0'); // Autonomous: rearmost
-    expect(weakCast?.target).toBe('B:1'); // Weakest: lowest HP, wherever it stands
+    expect(autoCast?.target).toBe('B:0'); // Autonomous: frontmost unit of the facing lane (5.11)
+    expect(weakCast?.target).toBe('B:1'); // Weakest: lowest HP, wherever it stands — here BEHIND the front
   });
 
   it('witch + leader: casts on the designated leader when unafflicted, else falls back to Autonomous', () => {
@@ -1044,17 +1093,27 @@ describe('story 5.5 `breath` — the dragons’ physical row-AoE (E5-D7)', () =>
   });
 
   it('an all-breath battle consumes ZERO battle-stream draws beyond the engagement tie flip (ADR 0003) — logs identical across seeds with the same flip', () => {
-    // Two dragons breathing from the back plus a phalanx raising a Guard —
-    // and a Guard costs no draws either, so the ONLY battle-stream draw in the
-    // whole battle is E1, the engagement tie flip. Same shape as story 5.4's
-    // all-bolt discriminator: if breath ever consulted the stream (a stray
-    // rollHit for crit/dodge), the two seeds would diverge here.
+    // Two dragons breathing from the back plus an earth WITCH, so the ONLY
+    // battle-stream draw in the whole battle is E1, the engagement tie flip.
+    // Same shape as story 5.4's all-bolt discriminator: if breath ever consulted
+    // the stream (a stray rollHit for crit/dodge), the two seeds would diverge.
+    //
+    // Story 5.11 swapped the third unit from a PHALANX to a witch. The old
+    // comment read "plus a phalanx raising a Guard — and a Guard costs no draws
+    // either", and that premise died with AC4: the dragons' king-move rings
+    // reserve the whole mid row, so nothing can ever stand behind a front-row
+    // phalanx, so it now falls through to `bash` — a physical single-target
+    // attack that draws A3/A4 and destroys the very property this test pins.
+    // An EARTH witch is the draw-free replacement: casts consume no draws, and
+    // poison (unlike weaken) changes no damage number and costs no actions, so
+    // the breath assertions are untouched. A human is still required because
+    // only humans can be crowned (E5-D13) and the dragons cannot.
     const boardOnly = (seed: number) => ({
       ...setup(
         {
           armies: {
-            A: [u('emberdrake', 'fire', 'Cindrath'), u('cragmaw', 'earth', 'Korvassa'), u('phalanx', 'water', 'Bram')],
-            B: [u('halowing', 'fire', 'Zephyrax'), u('frostfang', 'water', 'Fyrnwyn'), u('phalanx', 'earth', 'Gerhart')],
+            A: [u('emberdrake', 'fire', 'Cindrath'), u('cragmaw', 'earth', 'Korvassa'), u('witch', 'earth', 'Bram')],
+            B: [u('halowing', 'fire', 'Zephyrax'), u('frostfang', 'water', 'Fyrnwyn'), u('witch', 'earth', 'Gerhart')],
           },
           placements: {
             A: [
@@ -1164,16 +1223,16 @@ describe('story 5.5 `breath` — the dragons’ physical row-AoE (E5-D7)', () =>
           },
           placements: {
             A: [
-              { row: 'back', col: 'center' },
+              { row: 'back', col: 'left' }, // witch: own col 0 → sector = enemy cols {2,1}
               { row: 'front', col: 'center' },
-              { row: 'back', col: 'left' },
+              { row: 'back', col: 'center' },
               { row: 'front', col: 'left' },
               { row: 'front', col: 'right' },
             ],
             B: [
               { row: 'back', col: 'left' },
               { row: 'back', col: 'right' },
-              { row: 'front', col: 'center' },
+              { row: 'front', col: 'left' }, // OUT of the witch's sector — see the note above
             ],
           },
         },

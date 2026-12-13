@@ -74,7 +74,8 @@ describe('docs/rules.md drift guard (story 2.4, AC2/AC6 — numbers are law)', (
       }
     }
     expect(raw).toContain('Magic Bolt (Wizard, Sorceress');
-    expect(raw).toContain('rearmost enemy');
+    expect(raw).toContain('first enemy down its lane'); // story 5.11: the bolt follows the lane rule
+    expect(raw).not.toContain('rearmost enemy'); // the pre-5.11 "global range, rearmost first" wording must be gone
     expect(raw.toLowerCase()).not.toContain('blasts the fullest'); // the stale 4.x wording must be gone
   });
 

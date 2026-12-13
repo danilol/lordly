@@ -338,8 +338,17 @@ export const STRATEGY_POOL: readonly StrategyArchetype[] = [
     // front-left and front-right (2 columns apart, so neither is a king-move
     // neighbor of the other — FR38). Their combined king-move bans cover
     // front/center, mid/left, mid/center, mid/right; the whole BACK row stays
-    // free, and the cleric takes back/center. 2 + 2 + 1 = 5 slots.
-    classes: ['golem', 'golem', 'cleric'],
+    // free, and the support takes back/center. 2 + 2 + 1 = 5 slots.
+    // Story 5.11 re-tune: the cleric becomes a WITCH. With ranged confined to
+    // column sectors and per-column screening (5.11), corner archers are pulled
+    // into the two 300-hp golems and only a CENTRE-column attacker ever faces the
+    // back-centre support — so a healer here sat at 68.7% single / 65.1% wipeout,
+    // clear of the band. Placement could not fix it: the cell is a cliff, not a
+    // dial (exposing the support crashed the comp to 12.2% and 4.3% in probes).
+    // The witch swap is the pool's established detune for an over-protected
+    // support — the same move breath-battery and beast-rush already carry — and it
+    // keeps the twin-monster identity intact: 55.3% single / 46.6% wipeout.
+    classes: ['golem', 'golem', 'witch'],
     placement: [
       { row: 'front', col: 'left' },
       { row: 'front', col: 'right' },
@@ -368,10 +377,15 @@ export const STRATEGY_POOL: readonly StrategyArchetype[] = [
     // this comp's support is a WITCH (control, no healing) and its screen is
     // an archer. The dragon is not the problem; protecting it is.
     classes: ['emberdrake', 'archer', 'archer', 'witch'],
+    // Story 5.11 re-tune: the archers re-lane (front-left → mid-right,
+    // mid-right → front-right) — one moves deeper, one moves up. Column sectors + per-column screening cost this
+    // comp its reach and it fell to 21.0% wipeout — under the 25% viability floor
+    // story 5.10 added. Re-laning the pair restores it to 32.0–32.2% wipeout /
+    // 47.4–48.3% single (runs=500, far-apart seeds) without touching a stat.
     placement: [
       { row: 'back', col: 'left' },
-      { row: 'front', col: 'left' },
       { row: 'mid', col: 'right' },
+      { row: 'front', col: 'right' },
       { row: 'back', col: 'right' },
     ],
   },

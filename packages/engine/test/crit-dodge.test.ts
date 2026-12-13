@@ -312,7 +312,12 @@ describe('a guarded hit consumes ZERO extra `battle` draws (ADR 0003, story 4.7)
           { row: 'front', col: 'center' },
           { row: 'front', col: 'left' },
           { row: 'front', col: 'right' },
-          { row: 'mid', col: 'left' },
+          // Story 5.11: moved mid-left → BACK-CENTRE. A:0 is a Knight on its
+          // guard-half row, and AC4 makes a Guard row with no living ally behind
+          // it attack instead — so without a body directly behind A:0 no charge is
+          // ever raised and this test (which needs a guarded hit to exist) had
+          // nothing to measure.
+          { row: 'back', col: 'center' },
         ],
         B: [
           { row: 'back', col: 'center' },

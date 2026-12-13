@@ -592,3 +592,18 @@ immediately replacing it spends the certification twice.
 
   **Route:** an Epic 6+ mechanic, sequenced with (or after) link-play — not Epic 5. Needs its own design sitting with
   OB64 evidence on the trigger rate and the blocked-cell rule before any code.
+
+## Logged from: story 5.11 code review (2026-12-13) — **TOP-OF-POOL SQUEEZE: dragon-wall sits 0.1 under the band**
+
+- **The fact (corrected 2026-12-13):** after 5.11, dragon-wall's converged wipeout rate is **at the line**:
+  64.9 / 65.1 / 64.9 / 65.4% on far-apart base seeds 1 / 1000000 / 5000000 / 9000000 (runs=500) — over the band on
+  2 of 4. (The first reading, "64.8–64.9% on seeds 1–7", used adjacent seeds, which replay nearly the same battles.)
+  The CI proxy (`sim.test.ts` `CI_CONFIG`, 15 runs/pair) passes only because baseSeed 15 happens to; expect it to
+  trip on dragon-wall after unrelated changes until this is tuned. Danilo accepted that risk on 2026-12-13.
+- **Why placement can't fix it (probed 2026-12-12):** every legal dragon-wall placement that pulls it under ~63%
+  lifts **wyrmhold** over the band (65.4–65.8% wipeout; moving wyrmhold too fixes wipeout but pushes it to 67.8%
+  single). With both dragon comps moved, **three-mages (64.0%)** and **stormflight (63.4%)** become the wipeout top.
+  The four comps are packed together; moving one shifts the ceiling to the next.
+- **Route:** a tuning story that treats dragon-wall, wyrmhold, three-mages and stormflight together — likely stat
+  changes, so a `balanceVersion` bump, goldens and a re-certified band (on far-apart base seeds). Not 5.11
+  (Danilo, 2026-12-13: defer, twice — the second time knowing the comp is over the line).

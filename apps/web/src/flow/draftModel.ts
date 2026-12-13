@@ -33,18 +33,18 @@ export interface RulesCard {
  * uniform and the act-count line already covers row differences for them).
  */
 const CLASS_TEXT: Record<UnitClass, { role: string; behavior: string }> = {
-  knight: { role: 'Front-line tank', behavior: 'Melee: nearest reachable row. Mid row Guards instead of attacking' },
+  knight: { role: 'Front-line tank', behavior: 'Melee: nearest reachable row. Mid row Guards the ally behind it, or attacks if none' },
   mercenary: { role: 'Neutral sellsword', behavior: 'Melee: nearest reachable enemy row, no class advantage' },
-  archer: { role: 'Back-row sniper', behavior: 'Ranged: arcs over the front to hit the rearmost enemy row' },
-  mage: { role: 'Artillery', behavior: 'Front: a weak staff jab. Mid/back: a Magic Bolt at the rearmost enemy' },
+  archer: { role: 'Back-row sniper', behavior: 'Ranged: shoots down its lane at the first enemy in it' },
+  mage: { role: 'Artillery', behavior: 'Front: a weak staff jab. Mid/back: a Magic Bolt at the first enemy down its lane' },
   cleric: { role: 'Support', behavior: 'Heals the most-hurt ally; a weak staff attack if none is hurt' },
-  witch: { role: 'Control', behavior: 'Casts an element-keyed status on a rear enemy; deals no damage' },
+  witch: { role: 'Control', behavior: 'Casts an element-keyed status down her lane; deals no damage' },
   // Story 4.3 wave 1 — "start generic": role/stat variants of the shipped six.
   berserker: { role: 'Vanguard bruiser', behavior: 'Melee: nearest reachable enemy row; hits hard, lightly armored' },
-  phalanx: { role: 'Vanguard wall', behavior: 'Melee: nearest reachable row. Front/mid Guard instead of attacking' },
+  phalanx: { role: 'Vanguard wall', behavior: 'Melee: nearest reachable row. Front/mid Guard the ally behind, or attack if none' },
   ninja: { role: 'Skirmisher', behavior: 'Melee: nearest reachable enemy row; very fast, no class advantage' },
-  valkyrie: { role: 'Skirmisher', behavior: 'Melee up close; from the back row casts Lightning at the rearmost enemy' },
-  sorceress: { role: 'Artillery', behavior: 'Front: a weak staff jab. Mid/back: a Magic Bolt at the rearmost enemy' },
+  valkyrie: { role: 'Skirmisher', behavior: 'Melee up close; from the back row casts Lightning down its lane' },
+  sorceress: { role: 'Artillery', behavior: 'Front: a weak staff jab. Mid/back: a Magic Bolt at the first enemy down its lane' },
   // Story 4.8 — the wave's only monster (single cell, costs 2 slots). Device
   // revision: NOT a two-cell body — one tile, so large no unit may stand beside it.
   golem: { role: 'Brute wall', behavior: 'Melee brute: huge HP, hits hard, weak to magic; so large no unit may stand beside it' },
@@ -52,8 +52,8 @@ const CLASS_TEXT: Record<UnitClass, { role: string; behavior: string }> = {
   fencer: { role: 'Duelist', behavior: 'Melee: nearest reachable enemy row; wins duels on crit and dodge, dies to focus fire' },
   dragonhunter: { role: 'Dragonslayer', behavior: 'Melee: nearest reachable enemy row; deals ×1.5 to dragons, ordinary vs everyone else' },
   hawkman: { role: 'Skirmisher', behavior: 'Melee: nearest reachable enemy row; a reliable, unremarkable line-holder' },
-  vultan: { role: 'Skirmisher', behavior: 'Melee up close; from the back row fires Wind Shot at the rearmost enemy' },
-  raven: { role: 'Skirmisher', behavior: 'Melee up close; from the back row fires Thunder Arrow at the rearmost enemy' },
+  vultan: { role: 'Skirmisher', behavior: 'Melee up close; from the back row fires Wind Shot down its lane' },
+  raven: { role: 'Skirmisher', behavior: 'Melee up close; from the back row fires Thunder Arrow down its lane' },
   // Story 5.5 — the monster wave (prose tracks ROSTER.md's showcase column).
   // Every one of these is leader-INELIGIBLE (E5-D13); that rule is surfaced
   // by `draftBlockReason` on the tray hint line rather than repeated in
@@ -63,7 +63,7 @@ const CLASS_TEXT: Record<UnitClass, { role: string; behavior: string }> = {
   // prose is still their single source for every other surface.
   gryphon: {
     role: 'Fast beast',
-    behavior: 'Melee up close; from the back row fires Wind Shot at the rearmost enemy. Acts early; so large no unit may stand beside it',
+    behavior: 'Melee up close; from the back row fires Wind Shot down its lane. Acts early; so large no unit may stand beside it',
   },
   wyrm: { role: 'All-row beast', behavior: 'Melee brute: bites from any row, twice from the middle; so large no unit may stand beside it' },
   hellhound: {
@@ -128,8 +128,14 @@ export function movesVaryByRow(cls: UnitClass): boolean {
  * same vocabulary (both read CLASS_MOVE_NAMES).
  */
 export function moveLabel(move: ClassStats['moves']['front'], cls?: UnitClass): string {
-  if (move === 'guard-full') return 'Guard (full)';
-  if (move === 'guard-half') return 'Guard (half)';
+  if (move === 'guard-full' || move === 'guard-half') {
+    const tier = move === 'guard-full' ? 'Guard (full)' : 'Guard (half)';
+    // Story 5.11 (AC4): with no ally behind it, a Guard row attacks with its
+    // class's back-row move instead. With a class in hand (the Draft F/M/B line)
+    // say both — "/ Attack", the same word as the unit card; the line's own
+    // B entry names which attack.
+    return cls === undefined ? tier : `${tier} / Attack`;
+  }
   const named = cls !== undefined && move !== 'blast' ? CLASS_MOVE_NAMES[cls]?.[move] : undefined;
   return named ?? move.charAt(0).toUpperCase() + move.slice(1);
 }

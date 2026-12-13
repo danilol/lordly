@@ -23,7 +23,7 @@ interface UnitState {
   side: Side;
   class: UnitClass;
   agi: number;
-  /** The unit's row (it occupies one cell) — melee reach/blockade, ranged rearmost-eligibility, the blast row count, and ACTING (FR13, move, action count) all read this. */
+  /** The unit's row (it occupies one cell) — melee reach/blockade, ranged lane screening (frontmost in its column), the blast row count, and ACTING (FR13, move, action count) all read this. */
   rowIndex: number;
   colIndex: number;
   alive: boolean;
@@ -315,9 +315,19 @@ function act(unit: UnitState, units: UnitState[], battle: Stream, setup: MatchSe
     // inner switch is EXHAUSTIVE over `RowMove` with no default, so a future
     // kind (5.5's `breath`) is a compile error here, never a silent melee.
     default: {
-      const move = BALANCE.classes[unit.class].moves[unit.snapshot.placement.row];
+      // Story 5.11 (AC4): a Guard row with NOBODY BEHIND IT attacks instead —
+      // resolved HERE, before the switch, so there is no recursion and no
+      // duplicated dispatch, and the exhaustive switch below still covers the
+      // substituted kind. Guarding with no ally to shield is dominated in practice
+      // (a lone Phalanx raises a one-shot charge forever, deals zero damage and
+      // loses on the FR18 HP fraction — Danilo's felt-play report).
+      // `attackMoveOf` yields the class's BACK-row move for a guard row, which
+      // the E5-D12a data invariant guarantees is a real attack.
+      let move = BALANCE.classes[unit.class].moves[unit.snapshot.placement.row];
+      if ((move === 'guard-full' || move === 'guard-half') && !hasLivingAllyBehind(unit, units)) move = attackMoveOf(unit);
       switch (move) {
-        // A Guard row raises a shield instead of attacking (FR33, story 4.7).
+        // A Guard row raises a shield instead of attacking (FR33, story 4.7) —
+        // only when there IS someone behind to shield (story 5.11, above).
         case 'guard-full':
         case 'guard-half':
           return raiseGuard(unit, move === 'guard-full' ? 'full' : 'half');
@@ -488,6 +498,22 @@ function raiseGuard(unit: UnitState, tier: 'full' | 'half'): BattleEvent[] {
 }
 
 /**
+ * Is there a LIVING same-side ally directly behind `unit` (row + 1, same
+ * column)? Story 5.11 (AC4): a Guard row with nobody behind it has nothing to
+ * shield, so `act()` substitutes its class's attack instead of a wasted raise.
+ *
+ * ⚠️ COUPLING SITE — this is the exact INVERSE of `applyGuard`'s guardian
+ * search, which looks for the shield at `rowIndex − 1`, same column. The two
+ * encode one rule ("a guard protects itself and the cell directly behind it")
+ * from opposite ends: `applyGuard` asks "who shields me?", this asks "is there
+ * anyone for me to shield?". **If the guard geometry ever changes, BOTH move.**
+ * Rows are front = 0 → back = 2, so "behind" is `+ 1`.
+ */
+function hasLivingAllyBehind(unit: UnitState, units: readonly UnitState[]): boolean {
+  return units.some((u) => u.side === unit.side && u.alive && u.rowIndex === unit.rowIndex + 1 && u.colIndex === unit.colIndex);
+}
+
+/**
  * The attack kind a confused unit's misfire swings with (FR16/FR32).
  * Normally the acting unit's own row move (row-consistent, the 4.7 review
  * principle); a unit whose row RAISES Guard (Knight-mid, Phalanx-front/mid)
@@ -514,6 +540,11 @@ function attackMoveOf(unit: UnitState): MoveKind {
  * from the minDamage floor, like a dodge); Half halves, re-clamped to
  * `minDamage`. Consumes the charge (`GuardEnded`) — a dodge never reaches
  * here (the caller only calls this on a landed hit).
+ *
+ * ⚠️ COUPLING SITE — the guardian search below (`rowIndex − 1`, same column) is
+ * the exact inverse of `hasLivingAllyBehind` (`rowIndex + 1`), which story 5.11
+ * uses to decide whether raising a guard is worth an action at all. One rule,
+ * two directions: **if the guard geometry changes, BOTH move.**
  */
 function applyGuard(damage: number, target: UnitState, units: readonly UnitState[]): { damage: number; guardedBy?: UnitId; ended?: BattleEvent } {
   const guardian =

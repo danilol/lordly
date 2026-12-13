@@ -34,29 +34,22 @@ function u(cls: Unit['class'], element: Unit['element'], name: string): Unit {
  * reach is COLUMN math, so mid units strike the front row, and once the
  * enemy front falls the swings spill onto the mid row).
  *
- * Story 4.7: A's two MID knights (A:3, A:4) now Guard-half instead of
- * swinging (the Knight's per-row move table) — each raises a charge every
- * engagement that nothing ever tests (B fields no Guard-eligible attacker
- * reaching A's mid row here), so both simply expire (`GuardEnded`) unconsumed
- * at every natural engagement end. B's mid mercs (B:3/B:4) therefore take
- * ONLY the front knights' swings, not a third from A's mid pair — the grind
- * runs one engagement SLOWER than pre-4.7 (5 engagements, not 4):
- *   eng 1: flank mercs B:0/B:2 take 2 swings each (facing front knight only)
- *          110→70, B:1 takes 2 →70 (unchanged — no mid knight ever reached
- *          it); flank knights A:0/A:2 still take 3 merc swings (front + a mid
- *          merc) 140→104, A:1 takes 2 →116 (A's own losses are UNCHANGED by
- *          the mid knights guarding instead of attacking).
- *   eng 2: same pattern — B:0/B:2 →30, B:1 →20 (a knight crit on seed 0xdead
- *          lands one extra point of damage); A:0/A:2 →68, A:1 →92.
- *   eng 3: B:1 dies pass 1; B:0/B:2 die pass 2 — B:0 (B's leader) falls last,
- *          arming B's sober package immediately (the SAME pass's next A
- *          action already lands the ×5/4-taken 25 on a mid merc, not the
- *          neutral 20); B's front row is now fully dead, so A's front trio's
- *          melee reach falls to B's mid row (FR8 nearest-occupied-row).
- *   eng 4: A's front trio (all three, front row now empty) grinds B:3/B:4 at
- *          the ×5/4-taken 25/hit; B's survivors deal the ×3/4-dealt 9 back.
- *   eng 5: B:4 dies pass 1, B:3 dies pass 2 — wipe.
- *          A ends 14 + 80 + 14 + 140 + 140 = 388/700 → 55% vs 0%. */
+ * Story 5.11 (re-derived from the seed-0xdead trace, 2026-12-13): A's two MID
+ * knights (A:3, A:4) have nobody behind them, so the Guard fall-through (AC4)
+ * makes them SLASH every engagement instead of raising charges nothing tests
+ * (the 4.7–5.10 behaviour, which ran this grind to 5 engagements and 55%).
+ * Their swings land on B's flank mercs, so the wipe comes in FOUR:
+ *   eng 1: B:0/B:2 take 3 swings each (front + mid knight) 110→50, B:1 takes
+ *          2 →70; A:0/A:2 take 3 merc swings 140→104, A:1 takes 2 →116. A's
+ *          mid knights are never reached (B's melee stops at A's front row).
+ *   eng 2: B:0/B:2 die in pass 2 — B:0 is B's leader, so LeaderFell arms B's
+ *          sober package; B:1 →30. A:0 →68, A:1 →92, A:2 →62 (a merc crit
+ *          lands 18 instead of 12 on seed 0xdead).
+ *   eng 3: B:1, the last front merc, dies in pass 1, so A's reach drops to
+ *          B's mid mercs, which now take the ×5/4 25/hit and deal the ×3/4 9
+ *          back. B:3/B:4 →35.
+ *   eng 4: B:4 and B:3 both die in pass 1 — wipe.
+ *          A ends 50 + 83 + 44 + 140 + 140 = 457/700 → 65% vs 0%. */
 function knightsVsMercs(seed: number): MatchSetup {
   return setup(
     {
@@ -264,24 +257,25 @@ describe('wipeout mode (FR19)', () => {
   it('continues past engagement 1 and ends the battle when a side is wiped', () => {
     const log = resolveBattle(knightsVsMercs(0xdead));
     const segs = segments(log);
-    // Hand-verified structure: the mercs are ground out over FIVE engagements
-    // now (was four pre-4.7) — story 4.7's Knight mid row Guards instead of
-    // attacking, so B's mid mercs take one fewer swing per engagement and the
-    // grind runs a beat slower (see knightsVsMercs's derivation above). B:0
-    // (front-left) is B's DEFAULT leader (index 0): it falls in engagement 3,
-    // arming B's sober package (story 4.5, FR35) — from then on B's surviving
-    // mercs deal ×3/4 PHYSICAL and take ×5/4. A's own leader never falls, so
-    // A is never penalised. A ends 55% vs 0%.
-    expect(segs.length).toBe(5);
+    // Hand-verified structure (see knightsVsMercs's derivation above): the mercs
+    // are ground out over FOUR engagements. Story 5.11 made it four, down from
+    // five: A's mid knights have nobody behind them, so the Guard fall-through
+    // (AC4) turns their wasted Guard raises into real slashes every engagement —
+    // the dominated-Guard fix showing up in a battle outcome. B:0 (front-left) is
+    // B's DEFAULT leader (index 0): it falls in engagement 2, arming B's sober
+    // package (story 4.5, FR35) — from then on B's surviving mercs deal ×3/4
+    // PHYSICAL and take ×5/4. A's own leader never falls, so A is never
+    // penalised. A ends 65% vs 0%.
+    expect(segs.length).toBe(4);
     for (const id of ['B:0', 'B:1', 'B:2', 'B:3', 'B:4']) {
       expect(log.events.some((e) => e.type === 'UnitDied' && e.unit === id)).toBe(true);
     }
     // Exactly one leader falls (B's, once) — the once-per-side guard holds.
     expect(log.events.filter((e) => e.type === 'LeaderFell')).toEqual([{ type: 'LeaderFell', side: 'B', unit: 'B:0' }]);
     const verdict = log.events[log.events.length - 1];
-    expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 55, B: 0 } });
+    expect(verdict).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 65, B: 0 } });
     // The wiping engagement is the last — nothing resolves after a wipe.
-    expect(segs[4]?.[segs[4].length - 1]).toMatchObject({ type: 'EngagementEnded', engagement: 5 });
+    expect(segs[3]?.[segs[3].length - 1]).toMatchObject({ type: 'EngagementEnded', engagement: 4 });
   });
 
   it('the equilibrium comp proves the cap is the termination guarantee — heals fully offset chip damage', () => {
@@ -294,7 +288,10 @@ describe('wipeout mode (FR19)', () => {
     const segs = segments(log);
     expect(segs.length).toBe(BALANCE.engagementCap);
     expect(log.events.some((e) => e.type === 'UnitDied')).toBe(false);
-    expect(log.events[log.events.length - 1]).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 96, B: 81 } });
+    // Story 5.11: 96/81 → 98/77. Same cap-fallback property (10 engagements, zero
+    // deaths); A takes less chip and B more, because the clerics' staff fallback
+    // is lane-bound now and A's mid knights swing instead of guarding nobody.
+    expect(log.events[log.events.length - 1]).toEqual({ type: 'BattleEnded', winner: 'A', hpPct: { A: 98, B: 77 } });
   });
 
   it('EngagementEnded numbers run 1..N and PassStarted restarts at 1 in every engagement', () => {
@@ -467,13 +464,14 @@ describe('wipeout mode (FR19)', () => {
       ),
     );
     const segs = segments(log);
-    // This fixture ends by WIPE at engagement 4 (A takes B out), with ticks in
-    // engagements 1–3 — what it proves is that poison OUTLIVES ITS CASTER: B's
-    // witch dies in engagement 1 and her poison keeps ticking after. The
-    // cap-boundary question is a different fixture, pinned in the test below.
-    expect(segs).toHaveLength(4);
+    // Story 5.11: the wipe now takes SIX engagements, not four, with ticks in five
+    // of them (the grind is slower because lane-bound archers no longer focus
+    // fire). The property under test is unchanged and still the point: poison
+    // OUTLIVES ITS CASTER — B's witch dies early and her poison keeps ticking
+    // after. The cap-boundary question is a different fixture, pinned below.
+    expect(segs).toHaveLength(6);
     const segsWithTicks = segs.filter((seg) => seg.some((e) => e.type === 'PoisonTicked'));
-    expect(segsWithTicks).toHaveLength(3);
+    expect(segsWithTicks).toHaveLength(5);
   });
 
   /**
@@ -568,8 +566,12 @@ describe('wipeout mode (FR19)', () => {
               { row: 'mid', col: 'center' },
             ],
             B: [
-              { row: 'back', col: 'center' },
+              // Story 5.11: B:0 and B:1 SWAPPED cells. The witch faces column 1 and
+              // now takes that lane's frontmost occupant, so the weaken lands on
+              // whoever holds front-centre — putting B:0 there keeps every unit id
+              // in the assertions below meaningful instead of renaming them all.
               { row: 'front', col: 'center' },
+              { row: 'back', col: 'center' },
               { row: 'front', col: 'right' },
               { row: 'mid', col: 'right' },
               { row: 'back', col: 'right' },

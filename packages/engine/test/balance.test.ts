@@ -97,6 +97,9 @@ describe('balance data (FR14, FR15, FR16, AD-4)', () => {
     expect(BALANCE.classes.knight.actions).toEqual({ front: 2, mid: 1, back: 1 });
     expect(BALANCE.classes.witch.agi).toBe(26);
     expect(BALANCE.classes.mage.int).toBe(30);
+    // Unchanged through story 5.11: E5-D19 proposed mid 2 → 1 and was RETIRED
+    // after the sweep (E5-D19a, 2026-12-12) — it was the most destructive part of the targeting pass
+    // in the sweep AND was never OB64 fidelity (sources say ×1/×2/×2, this row).
     expect(BALANCE.classes.archer.actions).toEqual({ front: 1, mid: 2, back: 2 });
     expect(BALANCE.classes.cleric.str).toBe(8);
   });

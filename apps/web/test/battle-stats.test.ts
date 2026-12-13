@@ -204,7 +204,11 @@ const realSetup = (seed: number, mode: 'single' | 'wipeout'): MatchSetup => ({
       { row: 'front', col: 'center' },
       { row: 'front', col: 'left' },
       { row: 'back', col: 'right' },
-      { row: 'back', col: 'center' },
+      // Story 5.11: the cleric moved back → mid-center, directly behind the
+      // phalanx. A Guard row with nobody behind it now attacks instead (AC4),
+      // so without this ally the fixture raised no Guard at all and the BLOCKS
+      // scenario below went vacuous.
+      { row: 'mid', col: 'center' },
       { row: 'front', col: 'right' },
     ],
   },

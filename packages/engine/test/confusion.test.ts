@@ -76,14 +76,22 @@ describe('FR16 confusion misfires (seeded, probed pins)', () => {
         {
           A: [...placementsA],
           B: [
-            { row: 'front', col: 'center' },
-            { row: 'back', col: 'center' },
-            { row: 'back', col: 'left' },
+            // Story 5.11: B re-laid so the wind witch's LANE reaches the two units
+            // this test needs confused. She sits back-centre, so she faces column 1
+            // and takes its frontmost occupant each cast (prefer-unafflicted then
+            // moves to the next). Putting the mage at mid-centre and the cleric at
+            // back-centre — with column 1's front cell EMPTY — makes those two her
+            // first and second picks. The mage must stay off the front row anyway:
+            // a front-row Wizard's move is `staff`, and this test is about the
+            // BOLT misfire.
             { row: 'front', col: 'left' },
             { row: 'mid', col: 'center' },
+            { row: 'back', col: 'center' },
+            { row: 'front', col: 'right' },
+            { row: 'mid', col: 'left' },
           ],
         },
-        1, // probed (re-probed for 5.4's bolt misfire — the A2 redirect draw shifts every later draw): mage ally-bolt AND cleric enemy-heal both misfire on this seed
+        3, // re-probed for story 5.11's lane-first targeting (was 1): mage ally-bolt AND cleric enemy-heal both misfire on this seed
       ),
     );
     const pairs = misfirePairs(log);
@@ -212,8 +220,9 @@ describe('FR16 confusion misfires (seeded, probed pins)', () => {
   });
 
   it('a confused WITCH applies her spell to a random living ally; repeat applications fizzle (no stack)', () => {
-    // B:0 is the ONLY back-row B unit, so A's witch confuses her first; she
-    // stays water-element — her misfired cast must land 'sleep' on her own side.
+    // A's witch faces column 1 and B:0 is that column's only occupant, so she is
+    // confused first; she stays water-element — her misfired cast must land
+    // 'sleep' on her own side.
     const log = resolveBattle(
       setup(
         {
@@ -229,14 +238,21 @@ describe('FR16 confusion misfires (seeded, probed pins)', () => {
         {
           A: [...placementsA],
           B: [
-            { row: 'back', col: 'right' }, // acts AFTER A's witch (same AGI, higher col) → gets confused first
-            { row: 'front', col: 'center' },
+            // Story 5.11: B's witch moved back-RIGHT → back-CENTRE and column 1's
+            // nearer cells were cleared. A's witch sits back-centre and so faces
+            // column 1; under lane-first she takes that column's frontmost
+            // occupant. At back-right the target witch was in a lane A's witch
+            // never looks down, so she was never confused and this test's subject
+            // vanished. Back-centre with column 1 otherwise empty makes her the
+            // pick again.
+            { row: 'back', col: 'center' },
+            { row: 'front', col: 'left' },
             { row: 'mid', col: 'right' },
             { row: 'front', col: 'right' },
-            { row: 'mid', col: 'center' },
+            { row: 'mid', col: 'left' },
           ],
         },
-        20, // probed (re-probed for 4.6's crit/dodge draws): confused B witch sleeps her OWN ally AND a later misfire fizzles
+        26, // re-probed for story 5.11's lane-first targeting (was 20): confused B witch sleeps her OWN ally AND a later misfire fizzles
       ),
     );
     const pairs = misfirePairs(log);

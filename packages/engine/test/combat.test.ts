@@ -338,7 +338,9 @@ describe('FR18 deaths, wipe, and judging', () => {
     );
     const verdict = ended(log);
     expect(verdict.winner).toBe('A');
-    expect(verdict.hpPct).toEqual({ A: 87, B: 82 });
+    // Story 5.11: B 82 → 79. A's ranged fire is lane-bound now, so it lands on
+    // different cells; the winner and the exact-comparison property are unchanged.
+    expect(verdict.hpPct).toEqual({ A: 87, B: 79 });
   });
 
   it('exact tie → draw: mirrored knights, symmetric damage, nobody dies', () => {
